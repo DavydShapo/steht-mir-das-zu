@@ -14,3 +14,15 @@ Beträge und Grenzen ändern sich jedes Jahr. So bleiben die Regeln nachvollzieh
 - Links zu Antragsstellen (`guidance.ts`) sind nicht automatisch geprüft.
 - PLZ-Bereiche in `orte.ts` sind Näherungen für die Kernstädte; die App lässt den Ort immer bestätigen.
 - Vereinfachungen (bewusst, im Ergebnis als Annahme sichtbar): Netto-Schätzung, Heizkosten-Schätzung, Angemessenheit der Miete, Grundsicherung im Alter ohne Grundrenten-Freibetrag, Abzüge nach § 16 WoGG je Einkommensart, kein Lastenzuschuss, keine Vermögensprüfung beim Wohngeld.
+
+## Offene Punkte aus dem Review vor dem ersten PR
+
+Behoben: Vorrangprüfung (Vermögen, Geringverdiener mit Freibeträgen, Studium, Eigentum, laufender Bezug), KiZ-Minderung nach Einkommensart, Annahmen als Einschätzung, Netto-Spanne im Übergangsbereich, Lohnsteuer-Schwelle beim Wohngeld, KV/PV auf Renten, Grundsicherung im Alter mit eigenem Namen und Antragsort, Kinder ab 25, Kindeseinkommen gedeckelt, strenge CSP, „Keine Angabe“ bei freiwilligen Fragen, Datumsformat.
+
+Noch offen:
+- Vermögensgrenzen als Regelwerte (SGB II, KiZ, Wohngeld getrennt) statt einer groben Ja/Nein-Frage.
+- § 17 WoGG: Schwerbehinderten-Freibetrag auch für Kinder, Nr. 4 (Erwerbseinkommen von Kindern), Elterngeld-Freibetrag, § 17a WoGG (Grundrente) – derzeit nur als Annahme sichtbar.
+- Lohnsteuer-Schwelle (1.350 €) ist eine Näherung für Steuerklasse I.
+- Wohnkostenanteile KiZ mit Nachkommastellen aus dem Merkblatt der Familienkasse übernehmen.
+- Quellen einzeln gegen die Live-Seiten prüfen und `geprueftAm` je Quelle pflegen (derzeit pauschal).
+- axe-Prüfung auch für Überblick und Vertiefungsseiten; Übersetzungen tr, ar, ru, es, fr.
