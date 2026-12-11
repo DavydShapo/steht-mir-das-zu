@@ -1,23 +1,31 @@
-import { euroFormat, text, type BenefitId, type Range, type Status } from '@smdz/engine';
+import { euroFormat, leistungsTextKey, text, type BenefitId, type Range, type Status } from '@smdz/engine';
 import { engineSprache, uebersetze, type UiSprache } from '../i18n/index.ts';
 
 /** Reihenfolge für die Anzeige: Erfolgversprechendes zuerst. */
 export const STATUS_REIHENFOLGE: readonly Status[] = ['wahrscheinlich', 'moeglich', 'unklar', 'eher_nicht'];
 
+/** Variante „im Alter“ bei der Grundsicherung. */
+export type Variante = 'grundsicherungsgeld' | 'alter' | undefined;
+
 /** Name in der UI-Sprache (Engine-Text). */
-export function leistungsNameLokal(s: UiSprache, id: BenefitId): string {
-  return text(engineSprache(s), `leistung.${id}.name`);
+export function leistungsNameLokal(s: UiSprache, id: BenefitId, variante?: Variante): string {
+  return text(engineSprache(s), leistungsTextKey({ id, ...(variante ? { variante } : {}) }, 'name'));
+}
+
+/** Kurzbeschreibung in der UI-Sprache. */
+export function leistungsKurzLokal(s: UiSprache, id: BenefitId, variante?: Variante): string {
+  return text(engineSprache(s), leistungsTextKey({ id, ...(variante ? { variante } : {}) }, 'kurz'));
 }
 
 /** Deutscher Name – Behörden kennen nur diesen. */
-export function leistungsNameDe(id: BenefitId): string {
-  return text('de', `leistung.${id}.name`);
+export function leistungsNameDe(id: BenefitId, variante?: Variante): string {
+  return text('de', leistungsTextKey({ id, ...(variante ? { variante } : {}) }, 'name'));
 }
 
 /** Name für Fließtext/Export: lokal, bei Fremdsprache mit deutschem Namen. */
-export function leistungsName(s: UiSprache, id: BenefitId): string {
-  const lokal = leistungsNameLokal(s, id);
-  const deutsch = leistungsNameDe(id);
+export function leistungsName(s: UiSprache, id: BenefitId, variante?: Variante): string {
+  const lokal = leistungsNameLokal(s, id, variante);
+  const deutsch = leistungsNameDe(id, variante);
   return lokal === deutsch ? deutsch : `${lokal} (${deutsch})`;
 }
 

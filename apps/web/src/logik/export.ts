@@ -21,14 +21,14 @@ export function alsText(s: UiSprache, rs: RuleSet, antworten: Answers, ergebnis:
 
   for (const l of ergebnis.leistungen) {
     z.push('', '-'.repeat(40));
-    z.push(leistungsName(s, l.id), `${t('export.status')}: ${text(es, `status.${l.status}`)}`);
+    z.push(leistungsName(s, l.id, l.variante), `${t('export.status')}: ${text(es, `status.${l.status}`)}`);
     const betrag = betragText(s, l.betragMonat);
     if (betrag) z.push(betrag);
     for (const g of l.gruende) z.push(`- ${formatiere(es, g)}`);
     for (const a of l.annahmen) z.push(`- ${formatiere(es, a)}`);
     for (const w of l.wechselwirkungen) z.push(`- ${formatiere(es, w)}`);
     if (lohntSichAntrag(l)) {
-      const hilfe = antragshilfe(rs, antworten, ergebnis.ort.gemeindeId, l.id);
+      const hilfe = antragshilfe(rs, antworten, ergebnis.ort.gemeindeId, l.id, l.variante);
       z.push('', `${t('antrag.wo')} ${formatiere(es, hilfe.wo)}`, hilfe.link);
       z.push(`${t('antrag.unterlagen')}:`);
       for (const u of hilfe.unterlagen) z.push(`[ ] ${formatiere(es, u)}`);

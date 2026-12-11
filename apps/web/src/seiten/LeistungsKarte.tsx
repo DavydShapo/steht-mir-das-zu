@@ -1,12 +1,12 @@
 import { For, Show } from 'solid-js';
-import { lohntSichAntrag, text, type BenefitResult } from '@smdz/engine';
+import { lohntSichAntrag, type BenefitResult } from '@smdz/engine';
 import { Hinweis } from '../components/Hinweis.tsx';
 import { Icon } from '../components/Icon.tsx';
 import { Karte } from '../components/Karte.tsx';
 import { StatusBadge } from '../components/StatusBadge.tsx';
 import { useApp } from '../components/kontext.ts';
 import { datumFormat } from '../i18n/index.ts';
-import { betragText, leistungsNameLokal } from '../logik/anzeige.ts';
+import { betragText, leistungsKurzLokal, leistungsNameLokal } from '../logik/anzeige.ts';
 import { TextListe } from './Abschnitt.tsx';
 import { Antragshilfe } from './Antragshilfe.tsx';
 import { DeutscherName } from './LeistungKurz.tsx';
@@ -20,9 +20,9 @@ export function LeistungsKarte(props: { readonly l: BenefitResult }) {
     <Karte status={props.l.status} titelId={titelId()} class="leistung">
       <div class="leistung__kopf">
         <div class="leistung__namen">
-          <h3 id={titelId()}>{leistungsNameLokal(app.sprache(), props.l.id)}</h3>
-          <DeutscherName id={props.l.id} />
-          <p class="leise">{text(app.es(), `leistung.${props.l.id}.kurz`)}</p>
+          <h3 id={titelId()}>{leistungsNameLokal(app.sprache(), props.l.id, props.l.variante)}</h3>
+          <DeutscherName id={props.l.id} variante={props.l.variante} />
+          <p class="leise">{leistungsKurzLokal(app.sprache(), props.l.id, props.l.variante)}</p>
         </div>
         <StatusBadge status={props.l.status} />
       </div>
@@ -79,7 +79,7 @@ export function LeistungsKarte(props: { readonly l: BenefitResult }) {
       </details>
 
       <Show when={lohntSichAntrag(props.l) || props.l.status === 'unklar'}>
-        <Antragshilfe id={props.l.id} />
+        <Antragshilfe id={props.l.id} variante={props.l.variante} />
       </Show>
     </Karte>
   );

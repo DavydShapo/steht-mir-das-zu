@@ -6,15 +6,15 @@ import { useApp } from '../components/kontext.ts';
 import './Antragshilfe.css';
 
 /** Wo und wie beantragen: Stelle, Link, Unterlagen-Checkliste, Frist, formloser Antrag. */
-export function Antragshilfe(props: { readonly id: BenefitId }) {
+export function Antragshilfe(props: { readonly id: BenefitId; readonly variante?: 'grundsicherungsgeld' | 'alter' | undefined }) {
   const app = useApp();
-  const hilfe = () => antragshilfe(app.regeln, app.antworten(), app.ergebnis().ort.gemeindeId, props.id);
+  const hilfe = () => antragshilfe(app.regeln, app.antworten(), app.ergebnis().ort.gemeindeId, props.id, props.variante);
   const [kopiert, setKopiert] = createSignal('');
   let textfeld: HTMLTextAreaElement | undefined;
 
   async function kopieren() {
     try {
-      await navigator.clipboard.writeText(formloserAntrag(props.id));
+      await navigator.clipboard.writeText(formloserAntrag(props.id, props.variante));
       setKopiert(app.t('antrag.formlosKopiert'));
     } catch {
       textfeld?.select();
@@ -73,7 +73,7 @@ export function Antragshilfe(props: { readonly id: BenefitId }) {
             dir="ltr"
             readonly
             rows={14}
-            value={formloserAntrag(props.id)}
+            value={formloserAntrag(props.id, props.variante)}
           />
           <div class="zeile">
             <Button variante="sekundaer" icon="kopieren" onClick={() => void kopieren()}>

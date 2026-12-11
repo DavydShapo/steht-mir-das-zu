@@ -2,6 +2,7 @@ import type { UiKey } from './de.ts';
 
 /** Englische UI-Texte. Der Typ erzwingt, dass jeder deutsche Schlüssel übersetzt ist. */
 export const en: Record<UiKey, string> = {
+  'auswahl.keineAngabe': 'Prefer not to say',
   'app.titel': 'Am I entitled to this?',
   'app.untertitel': 'Check social benefits in Germany, simply',
   'app.skip': 'Skip to content',

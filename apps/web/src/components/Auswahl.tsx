@@ -19,7 +19,8 @@ interface AuswahlProps<T extends string> {
   readonly pflicht: boolean;
   readonly optionen: readonly Option<T>[];
   readonly wert: T | '';
-  readonly onWahl: (wert: T) => void;
+  /** Bei freiwilligen Fragen kann mit „Keine Angabe“ (`''`) wieder geleert werden. */
+  readonly onWahl: (wert: T | '') => void;
   /** Optionen nebeneinander (kurze Antworten wie Ja/Nein). */
   readonly kompakt?: boolean;
 }
@@ -28,6 +29,9 @@ interface AuswahlProps<T extends string> {
 export function Auswahl<T extends string>(props: AuswahlProps<T>) {
   const app = useApp();
   const fehler = () => app.fehlerText(props.id);
+  // Freiwillige Fragen bekommen „Keine Angabe“, damit eine Antwort zurückgenommen werden kann.
+  const optionen = (): readonly Option<T | ''>[] =>
+    props.pflicht ? props.optionen : [...props.optionen, { wert: '' as const, label: app.t('auswahl.keineAngabe') }];
   return (
     <fieldset
       class={['auswahl', { 'auswahl--kompakt': props.kompakt === true, 'auswahl--fehler': fehler() !== undefined }]}
@@ -47,7 +51,7 @@ export function Auswahl<T extends string>(props: AuswahlProps<T>) {
       </Show>
       <FeldFehler id={`${props.id}-fehler`} text={fehler()} />
       <div class="auswahl__optionen">
-        <For each={props.optionen}>
+        <For each={optionen()}>
           {(o) => (
             <label class="wahl">
               <input

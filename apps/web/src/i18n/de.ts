@@ -3,6 +3,7 @@
  * Platzhalter: {name}. Texte zu Leistungen, Gründen usw. kommen aus der Engine.
  */
 export const de = {
+  'auswahl.keineAngabe': 'Keine Angabe',
   'app.titel': 'Steht mir das zu?',
   'app.untertitel': 'Sozialleistungen einfach prüfen',
   'app.skip': 'Zum Inhalt springen',
