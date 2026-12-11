@@ -1,0 +1,142 @@
+/*
+ * Design-Tokens – die EINZIGE Stelle für Design-Werte.
+ * Komponenten-CSS benutzt nur diese Variablen, keine eigenen Literalwerte.
+ *
+ * Themes: Jede Farbe ist EINMAL als `light-dark(hell, dunkel)` definiert.
+ * Welche Seite gilt, steuert `color-scheme`: automatisch über das System
+ * oder manuell über `data-theme="hell"` / `data-theme="dunkel"` auf <html>.
+ *
+ * Breakpoints (CSS-Variablen gehen nicht in @media, daher hier dokumentiert):
+ *   --bp-schmal: 30rem  (≈ 480 px, Handy quer)
+ *   --bp-mittel: 48rem  (≈ 768 px, Tablet)
+ * Layouts sind möglichst ohne Breakpoints gebaut (flex-wrap, auto-fit).
+ *
+ * Kontraste (geprüft): Text ≥ 4.5:1, UI-Ränder/Fokus ≥ 3:1 in beiden Themes.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* --- Schrift --------------------------------------------------------- */
+  --schrift-familie: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Arabic', 'Helvetica Neue', Arial,
+    sans-serif;
+  --schrift-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --schrift-xs: 0.875rem;
+  --schrift-s: 0.9375rem;
+  --schrift-m: 1.0625rem;
+  --schrift-l: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  --schrift-xl: clamp(1.5rem, 1.3rem + 0.9vw, 1.875rem);
+  --schrift-xxl: clamp(1.875rem, 1.5rem + 1.8vw, 2.75rem);
+
+  --gewicht-normal: 400;
+  --gewicht-mittel: 550;
+  --gewicht-fett: 700;
+
+  --zeilenhoehe: 1.6;
+  --zeilenhoehe-eng: 1.25;
+  --textbreite: 68ch;
+  --laufweite-titel: -0.02em;
+  --laufweite-ueberschrift: -0.01em;
+  --laufweite-weit: 0.06em;
+  --unterstrich-abstand: 0.2em;
+
+  /* --- Abstände (4er-Raster) ------------------------------------------ */
+  --abstand-1: 0.25rem;
+  --abstand-2: 0.5rem;
+  --abstand-3: 0.75rem;
+  --abstand-4: 1rem;
+  --abstand-5: 1.5rem;
+  --abstand-6: 2rem;
+  --abstand-7: 3rem;
+  --abstand-8: 4rem;
+
+  /* --- Größen ---------------------------------------------------------- */
+  --ziel-min: 2.75rem; /* 44 px Mindest-Klickfläche */
+  --ziel-gross: 3.25rem;
+  --icon-s: 1.125rem;
+  --icon-m: 1.5rem;
+  --icon-l: 2rem;
+  --inhalt-breite: 46rem;
+  --inhalt-breite-halb: 30rem;
+  --seite-breite: 72rem;
+  --feld-breite-kurz: 10rem;
+  --feld-breite-mittel: 16rem;
+  --rand-duenn: 1px;
+  --rand-mittel: 2px;
+  --rand-dick: 4px;
+  --fortschritt-hoehe: 0.5rem;
+
+  /* --- Radien ---------------------------------------------------------- */
+  --radius-s: 0.375rem;
+  --radius-m: 0.75rem;
+  --radius-l: 1.25rem;
+  --radius-rund: 999px;
+
+  /* --- Bewegung -------------------------------------------------------- */
+  --dauer-kurz: 120ms;
+  --dauer-mittel: 220ms;
+  --kurve: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* --- Farben: light-dark(hell, dunkel) -------------------------------- */
+  --farbe-hintergrund: light-dark(#f6f3ee, #11161d);
+  --farbe-hintergrund-verlauf: light-dark(#e7f0ef, #0f2227);
+  --farbe-flaeche: light-dark(#ffffff, #1a212b);
+  --farbe-flaeche-2: light-dark(#f1ede6, #222b37);
+  --farbe-flaeche-hervor: light-dark(#eaf3f4, #18313a);
+  --farbe-text: light-dark(#1b2230, #e9edf3);
+  --farbe-text-leise: light-dark(#4b5566, #b3bccb);
+  --farbe-rand: light-dark(#e0dad0, #313b49);
+  --farbe-rand-stark: light-dark(#767063, #8794a8);
+  --farbe-primaer: light-dark(#0f5d72, #6fcfe2);
+  --farbe-primaer-hover: light-dark(#0b4a5b, #98def0);
+  --farbe-primaer-hell: light-dark(#d8ecef, #173a44);
+  --farbe-auf-primaer: light-dark(#ffffff, #082029);
+  --farbe-akzent: light-dark(#b4501f, #f4a16f);
+  --farbe-akzent-hell: light-dark(#fbe9dd, #3a2418);
+  --farbe-link: light-dark(#0d5a8c, #8cc8f5);
+  --farbe-fokus: light-dark(#c2410c, #ffb38a);
+  --farbe-fehler: light-dark(#b42318, #ff9b8f);
+  --farbe-fehler-hell: light-dark(#fdecea, #3b1d1b);
+
+  /* Ampel: Text / Fläche / Rand – Text immer ≥ 4.5:1 auf seiner Fläche. */
+  --status-wahrscheinlich-text: light-dark(#146534, #8fe3ad);
+  --status-wahrscheinlich-flaeche: light-dark(#def5e4, #133325);
+  --status-wahrscheinlich-rand: light-dark(#2f9e5a, #3fae6b);
+  --status-moeglich-text: light-dark(#7a4a03, #f8cf6b);
+  --status-moeglich-flaeche: light-dark(#fdf0cf, #3a2c0c);
+  --status-moeglich-rand: light-dark(#c98a0c, #c9971f);
+  --status-unklar-text: light-dark(#5b2fa0, #cdb9ff);
+  --status-unklar-flaeche: light-dark(#eee8fb, #2a2146);
+  --status-unklar-rand: light-dark(#8b63d0, #9576dc);
+  --status-eher_nicht-text: light-dark(#4a5262, #c6cdd8);
+  --status-eher_nicht-flaeche: light-dark(#eceef2, #262e3a);
+  --status-eher_nicht-rand: light-dark(#8a93a3, #7c8798);
+
+  /* --- Schatten ------------------------------------------------------- */
+  --schatten-farbe: light-dark(rgb(27 34 48 / 0.08), rgb(0 0 0 / 0.38));
+  --schatten-farbe-weich: light-dark(rgb(27 34 48 / 0.05), rgb(0 0 0 / 0.28));
+  --schatten-s: 0 1px 2px var(--schatten-farbe-weich), 0 1px 3px var(--schatten-farbe);
+  --schatten-m: 0 2px 4px var(--schatten-farbe-weich), 0 8px 24px var(--schatten-farbe);
+  --schatten-l: 0 4px 8px var(--schatten-farbe-weich), 0 20px 48px var(--schatten-farbe);
+
+  /* --- Fokus ----------------------------------------------------------- */
+  --fokus-breite: 3px;
+  --fokus-abstand: 2px;
+  --fokus-ring: 0 0 0 var(--fokus-abstand) var(--farbe-flaeche), 0 0 0 calc(var(--fokus-abstand) + var(--fokus-breite)) var(--farbe-fokus);
+}
+
+:root[data-theme='hell'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dunkel'] {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dauer-kurz: 0ms;
+    --dauer-mittel: 0ms;
+  }
+}

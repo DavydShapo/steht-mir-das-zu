@@ -1,0 +1,78 @@
+.knopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--abstand-2);
+  min-block-size: var(--ziel-min);
+  min-inline-size: var(--ziel-min);
+  padding-block: var(--abstand-2);
+  padding-inline: var(--abstand-5);
+  border: var(--rand-mittel) solid transparent;
+  border-radius: var(--radius-rund);
+  font: inherit;
+  font-weight: var(--gewicht-mittel);
+  line-height: var(--zeilenhoehe-eng);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dauer-kurz) var(--kurve),
+    border-color var(--dauer-kurz) var(--kurve),
+    transform var(--dauer-kurz) var(--kurve);
+}
+
+.knopf:active {
+  transform: translateY(var(--rand-duenn));
+}
+
+.knopf--gross {
+  min-block-size: var(--ziel-gross);
+  padding-inline: var(--abstand-6);
+  font-size: var(--schrift-l);
+}
+
+.knopf--primaer {
+  background: var(--farbe-primaer);
+  color: var(--farbe-auf-primaer);
+  box-shadow: var(--schatten-s);
+}
+
+.knopf--primaer:hover {
+  background: var(--farbe-primaer-hover);
+}
+
+.knopf--sekundaer {
+  background: var(--farbe-flaeche);
+  color: var(--farbe-primaer);
+  border-color: var(--farbe-primaer);
+}
+
+.knopf--sekundaer:hover {
+  background: var(--farbe-primaer-hell);
+}
+
+.knopf--leise {
+  background: transparent;
+  color: var(--farbe-text);
+  text-decoration: underline;
+  text-underline-offset: var(--unterstrich-abstand);
+  padding-inline: var(--abstand-3);
+}
+
+.knopf--leise:hover {
+  background: var(--farbe-flaeche-2);
+}
+
+.knopf--gefahr {
+  background: var(--farbe-flaeche);
+  color: var(--farbe-fehler);
+  border-color: var(--farbe-fehler);
+}
+
+.knopf--gefahr:hover {
+  background: var(--farbe-fehler-hell);
+}
+
+.knopf:focus-visible {
+  border-radius: var(--radius-rund);
+}

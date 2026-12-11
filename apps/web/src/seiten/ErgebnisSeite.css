@@ -1,0 +1,40 @@
+.ergebnis__kopf {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-4);
+  max-inline-size: var(--inhalt-breite);
+}
+
+.ergebnis__intro {
+  font-size: var(--schrift-l);
+  color: var(--farbe-text-leise);
+}
+
+.ergebnis__leistungen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-4);
+}
+
+.ergebnis__raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--inhalt-breite-halb)), 1fr));
+  gap: var(--abstand-5);
+  align-items: start;
+}
+
+/* Druck: nur das Wesentliche, alles aufgeklappt, schwarz auf weiß. */
+@media print {
+  .ergebnis__nur-bildschirm {
+    display: none !important;
+  }
+
+  .ergebnis__raster {
+    display: block;
+  }
+
+  .ergebnis__raster > * {
+    margin-block-end: var(--abstand-5);
+    break-inside: avoid;
+  }
+}

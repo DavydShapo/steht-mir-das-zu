@@ -1,0 +1,23 @@
+.fehler-liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+  padding: var(--abstand-4);
+  border: var(--rand-mittel) solid var(--farbe-fehler);
+  border-inline-start-width: var(--rand-dick);
+  border-radius: var(--radius-m);
+  background: var(--farbe-fehler-hell);
+}
+
+.fehler-liste__titel {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-2);
+  font-weight: var(--gewicht-fett);
+  color: var(--farbe-fehler);
+}
+
+.fehler-liste a {
+  color: var(--farbe-fehler);
+  font-weight: var(--gewicht-mittel);
+}

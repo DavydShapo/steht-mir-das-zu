@@ -1,0 +1,31 @@
+/* Druckansicht: hell, ohne Bedienelemente, Links mit Adresse. */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    background: none;
+    font-size: var(--schrift-s);
+  }
+
+  .kopf__einstellungen,
+  .fuss,
+  .skip-link,
+  .knopf,
+  .stepper,
+  .formlos {
+    display: none !important;
+  }
+
+  .karte,
+  .frage {
+    box-shadow: none;
+  }
+
+  .quelle a::after {
+    content: ' (' attr(href) ')';
+    font-size: var(--schrift-xs);
+    word-break: break-all;
+  }
+}

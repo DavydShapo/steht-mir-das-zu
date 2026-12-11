@@ -1,0 +1,52 @@
+.zaehler {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+}
+
+.zaehler__zeile {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--abstand-3);
+}
+
+.zaehler__knopf {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--ziel-gross);
+  block-size: var(--ziel-gross);
+  padding: 0;
+  border: var(--rand-mittel) solid var(--farbe-primaer);
+  border-radius: var(--radius-rund);
+  background: var(--farbe-flaeche);
+  color: var(--farbe-primaer);
+  cursor: pointer;
+}
+
+.zaehler__knopf:hover:not(:disabled) {
+  background: var(--farbe-primaer-hell);
+}
+
+.zaehler__knopf:disabled {
+  border-color: var(--farbe-rand-stark);
+  color: var(--farbe-text-leise);
+  cursor: not-allowed;
+}
+
+.zaehler__knopf:focus-visible {
+  border-radius: var(--radius-rund);
+}
+
+.zaehler__eingabe {
+  inline-size: var(--ziel-gross);
+  min-block-size: var(--ziel-gross);
+  border: var(--rand-mittel) solid var(--farbe-rand-stark);
+  border-radius: var(--radius-m);
+  background: var(--farbe-flaeche);
+  color: inherit;
+  font: inherit;
+  font-size: var(--schrift-l);
+  font-weight: var(--gewicht-fett);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}

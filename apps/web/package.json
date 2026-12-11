@@ -1,0 +1,30 @@
+{
+  "name": "@smdz/web",
+  "version": "0.1.0",
+  "description": "Web-App für „Steht mir das zu?“ – läuft komplett im Browser.",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+    "test": "vitest run",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@smdz/engine": "*",
+    "@solidjs/web": "^2.0.5",
+    "solid-js": "^2.0.5"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "@solidjs/babel-plugin": "^2.0.4",
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@types/node": "^22.20.8",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

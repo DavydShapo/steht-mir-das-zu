@@ -1,0 +1,14 @@
+.gruppe {
+  margin: 0;
+  padding: var(--abstand-4);
+  border: var(--rand-duenn) solid var(--farbe-rand);
+  border-radius: var(--radius-m);
+  background: var(--farbe-flaeche-2);
+  min-inline-size: 0;
+}
+
+.gruppe__legende {
+  padding-inline: var(--abstand-2);
+  font-weight: var(--gewicht-fett);
+  font-size: var(--schrift-l);
+}

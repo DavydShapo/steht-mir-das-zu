@@ -1,0 +1,41 @@
+.wahlliste {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-2);
+}
+
+.wahlliste__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--abstand-1);
+  font-size: var(--schrift-s);
+  color: var(--farbe-text-leise);
+}
+
+.wahlliste__select {
+  min-block-size: var(--ziel-min);
+  padding-inline: var(--abstand-3);
+  border: var(--rand-mittel) solid var(--farbe-rand-stark);
+  border-radius: var(--radius-m);
+  background: var(--farbe-flaeche);
+  color: var(--farbe-text);
+  font: inherit;
+  font-size: var(--schrift-s);
+  cursor: pointer;
+}
+
+.wahlliste__select:hover {
+  border-color: var(--farbe-primaer);
+}
+
+/* Schmal (--bp-schmal, siehe tokens.css): Text nur für Screenreader, Icon bleibt sichtbar. */
+@media (max-width: 30rem) {
+  .wahlliste__label span {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

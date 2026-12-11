@@ -1,0 +1,22 @@
+{
+  "name": "@smdz/engine",
+  "version": "0.1.0",
+  "description": "Regelwerk und Auswertung für „Steht mir das zu?“ – reines TypeScript, ohne Abhängigkeiten, ohne Framework und ohne Browser-APIs.",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.test.json",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "fast-check": "^4.11.0",
+    "vitest": "^5.1.2"
+  }
+}

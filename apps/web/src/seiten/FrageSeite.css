@@ -1,0 +1,21 @@
+.frage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-5);
+  padding: var(--abstand-5);
+  background: var(--farbe-flaeche);
+  border: var(--rand-duenn) solid var(--farbe-rand);
+  border-radius: var(--radius-l);
+  box-shadow: var(--schatten-m);
+}
+
+.frage__inhalt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-5);
+}
+
+.frage__nav {
+  padding-block-start: var(--abstand-4);
+  border-block-start: var(--rand-duenn) solid var(--farbe-rand);
+}
