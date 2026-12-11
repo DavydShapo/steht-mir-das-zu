@@ -1,0 +1,21 @@
+.haupt {
+  padding-block: var(--abstand-6);
+  padding-inline: var(--abstand-4);
+}
+
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--abstand-4);
+  inset-block-start: var(--abstand-4);
+  z-index: 10;
+  padding: var(--abstand-3) var(--abstand-4);
+  border-radius: var(--radius-m);
+  background: var(--farbe-primaer);
+  color: var(--farbe-auf-primaer);
+  font-weight: var(--gewicht-fett);
+  transform: translateY(calc(-100% - var(--abstand-6)));
+}
+
+.skip-link:focus {
+  transform: none;
+}

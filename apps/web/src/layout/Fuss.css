@@ -1,0 +1,52 @@
+.fuss {
+  margin-block-start: var(--abstand-8);
+  border-block-start: var(--rand-duenn) solid var(--farbe-rand);
+  background: var(--farbe-flaeche);
+}
+
+.fuss__innen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--feld-breite-mittel)), 1fr));
+  gap: var(--abstand-6);
+  max-inline-size: var(--seite-breite);
+  margin-inline: auto;
+  padding-block: var(--abstand-6);
+  padding-inline: var(--abstand-4);
+}
+
+.speicher {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+}
+
+.speicher__titel {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-2);
+  font-size: var(--schrift-l);
+}
+
+.speicher__wahl {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-3);
+  min-block-size: var(--ziel-min);
+}
+
+.speicher__checkbox {
+  inline-size: var(--icon-m);
+  block-size: var(--icon-m);
+  margin: 0;
+  accent-color: var(--farbe-primaer);
+  cursor: pointer;
+}
+
+.speicher__label {
+  font-weight: var(--gewicht-mittel);
+  cursor: pointer;
+}
+
+.fuss__info {
+  align-self: end;
+}

@@ -1,0 +1,76 @@
+.stepper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+}
+
+.stepper__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-2) var(--abstand-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stepper__schritt {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--abstand-2);
+  font-size: var(--schrift-s);
+  color: var(--farbe-text-leise);
+}
+
+.stepper__punkt {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--icon-l);
+  block-size: var(--icon-l);
+  border: var(--rand-mittel) solid var(--farbe-rand-stark);
+  border-radius: var(--radius-rund);
+  font-weight: var(--gewicht-fett);
+  font-size: var(--schrift-xs);
+}
+
+.stepper__schritt--fertig .stepper__punkt {
+  border-color: var(--farbe-primaer);
+  background: var(--farbe-primaer);
+  color: var(--farbe-auf-primaer);
+}
+
+.stepper__schritt--aktuell {
+  color: var(--farbe-text);
+  font-weight: var(--gewicht-fett);
+}
+
+.stepper__schritt--aktuell .stepper__punkt {
+  border-color: var(--farbe-primaer);
+  color: var(--farbe-primaer);
+  box-shadow: 0 0 0 var(--fokus-abstand) var(--farbe-primaer-hell);
+}
+
+.stepper__balken-zeile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+}
+
+.stepper__text {
+  font-size: var(--schrift-s);
+  font-weight: var(--gewicht-mittel);
+  color: var(--farbe-text-leise);
+}
+
+.stepper__balken {
+  block-size: var(--fortschritt-hoehe);
+  border-radius: var(--radius-rund);
+  background: var(--farbe-flaeche-2);
+  overflow: hidden;
+}
+
+.stepper__fuellung {
+  block-size: 100%;
+  border-radius: var(--radius-rund);
+  background: var(--farbe-primaer);
+  transition: inline-size var(--dauer-mittel) var(--kurve);
+}

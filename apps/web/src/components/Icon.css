@@ -1,0 +1,25 @@
+.icon {
+  flex: none;
+  inline-size: var(--icon-s);
+  block-size: var(--icon-s);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon--m {
+  inline-size: var(--icon-m);
+  block-size: var(--icon-m);
+}
+
+.icon--l {
+  inline-size: var(--icon-l);
+  block-size: var(--icon-l);
+}
+
+/* Pfeile zeigen in RTL in die andere Richtung. */
+:dir(rtl) .icon--richtung {
+  transform: scaleX(-1);
+}

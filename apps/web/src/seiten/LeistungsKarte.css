@@ -1,0 +1,98 @@
+.leistung__kopf {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--abstand-3);
+}
+
+/* Ampel steht optisch oben; im DOM (Vorlesereihenfolge) kommt erst der Name. */
+.leistung__kopf > .status {
+  order: -1;
+}
+
+.leistung__namen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-1);
+}
+
+.leistung__status-text {
+  font-weight: var(--gewicht-mittel);
+}
+
+.leistung__betrag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--abstand-2);
+  padding: var(--abstand-3) var(--abstand-4);
+  border-radius: var(--radius-m);
+  background: var(--s-flaeche);
+  color: var(--s-text);
+}
+
+.leistung__betrag-label {
+  font-size: var(--schrift-s);
+  font-weight: var(--gewicht-mittel);
+}
+
+.leistung__betrag-wert {
+  font-size: var(--schrift-xl);
+  font-weight: var(--gewicht-fett);
+  font-variant-numeric: tabular-nums;
+}
+
+.abschnitt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+}
+
+.abschnitt__titel {
+  font-size: var(--schrift-m);
+}
+
+.abschnitt__liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+}
+
+.leistung__details {
+  border-block: var(--rand-duenn) solid var(--farbe-rand);
+}
+
+.leistung__details > summary {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--ziel-min);
+  font-weight: var(--gewicht-mittel);
+  color: var(--farbe-link);
+  cursor: pointer;
+}
+
+.leistung__details[open] > summary {
+  margin-block-end: var(--abstand-3);
+}
+
+.leistung__details > .stapel {
+  padding-block-end: var(--abstand-4);
+}
+
+.quellen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+  padding: 0;
+  list-style: none;
+}
+
+.quelle {
+  display: flex;
+  gap: var(--abstand-2);
+}
+
+.quelle > .icon {
+  margin-block-start: var(--abstand-1);
+  color: var(--farbe-text-leise);
+}

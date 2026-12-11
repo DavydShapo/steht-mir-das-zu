@@ -1,0 +1,134 @@
+/* Grundlayout und Typografie. Nur Tokens, keine eigenen Werte. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100vh;
+  font-family: var(--schrift-familie);
+  font-size: var(--schrift-m);
+  line-height: var(--zeilenhoehe);
+  color: var(--farbe-text);
+  background:
+    radial-gradient(ellipse at top, var(--farbe-hintergrund-verlauf), transparent 60%) no-repeat,
+    var(--farbe-hintergrund);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  line-height: var(--zeilenhoehe-eng);
+  font-weight: var(--gewicht-fett);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--schrift-xxl);
+  letter-spacing: var(--laufweite-titel);
+}
+
+h2 {
+  font-size: var(--schrift-xl);
+  letter-spacing: var(--laufweite-ueberschrift);
+}
+
+h3 {
+  font-size: var(--schrift-l);
+}
+
+p {
+  margin: 0;
+  max-inline-size: var(--textbreite);
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding-inline-start: var(--abstand-5);
+}
+
+a {
+  color: var(--farbe-link);
+  text-decoration-thickness: from-font;
+  text-underline-offset: var(--unterstrich-abstand);
+}
+
+a:hover {
+  text-decoration-thickness: var(--rand-mittel);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--fokus-ring);
+  border-radius: var(--radius-s);
+}
+
+/* Überschriften, die per Skript Fokus bekommen, zeigen keinen Ring beim Lesen. */
+[tabindex='-1']:focus:not(:focus-visible) {
+  box-shadow: none;
+}
+
+.visuell-versteckt {
+  position: absolute !important;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.stapel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-4);
+}
+
+.stapel--gross {
+  gap: var(--abstand-6);
+}
+
+.stapel--klein {
+  gap: var(--abstand-2);
+}
+
+.zeile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--abstand-3);
+}
+
+.leise {
+  color: var(--farbe-text-leise);
+}
+
+.klein {
+  font-size: var(--schrift-s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0ms !important;
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}

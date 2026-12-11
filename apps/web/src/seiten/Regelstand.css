@@ -1,0 +1,29 @@
+.regelstand {
+  gap: var(--abstand-3);
+  box-shadow: none;
+  background: var(--farbe-flaeche-hervor);
+}
+
+.regelstand__titel {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-2);
+  font-size: var(--schrift-l);
+}
+
+.regelstand__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-2) var(--abstand-5);
+  padding: 0;
+  list-style: none;
+  font-size: var(--schrift-s);
+}
+
+.regelstand__hinweise {
+  font-size: var(--schrift-s);
+}
+
+.regelstand__name {
+  font-weight: var(--gewicht-fett);
+}

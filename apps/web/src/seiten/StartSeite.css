@@ -1,0 +1,67 @@
+.start__held {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-5);
+}
+
+.start__text {
+  font-size: var(--schrift-l);
+  color: var(--farbe-text-leise);
+}
+
+.start__punkte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-3);
+  padding: 0;
+  list-style: none;
+}
+
+.start__punkte li {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-3);
+  font-weight: var(--gewicht-mittel);
+}
+
+.start__punkt-icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--ziel-min);
+  block-size: var(--ziel-min);
+  border-radius: var(--radius-rund);
+  background: var(--farbe-primaer-hell);
+  color: var(--farbe-primaer);
+}
+
+.start__leistungen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-4);
+}
+
+.start__leistungen h2 {
+  font-size: var(--schrift-l);
+}
+
+.start__liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--feld-breite-mittel)), 1fr));
+  gap: var(--abstand-3);
+  padding: 0;
+  list-style: none;
+}
+
+.start__leistung {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-1);
+  padding: var(--abstand-4);
+  border: var(--rand-duenn) solid var(--farbe-rand);
+  border-radius: var(--radius-m);
+  background: var(--farbe-flaeche);
+}
+
+.start__leistung-name {
+  font-weight: var(--gewicht-fett);
+}

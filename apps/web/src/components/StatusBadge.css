@@ -1,0 +1,38 @@
+/* Farben je Status kommen aus den Tokens --status-<status>-*. */
+[data-status='wahrscheinlich'] {
+  --s-text: var(--status-wahrscheinlich-text);
+  --s-flaeche: var(--status-wahrscheinlich-flaeche);
+  --s-rand: var(--status-wahrscheinlich-rand);
+}
+
+[data-status='moeglich'] {
+  --s-text: var(--status-moeglich-text);
+  --s-flaeche: var(--status-moeglich-flaeche);
+  --s-rand: var(--status-moeglich-rand);
+}
+
+[data-status='unklar'] {
+  --s-text: var(--status-unklar-text);
+  --s-flaeche: var(--status-unklar-flaeche);
+  --s-rand: var(--status-unklar-rand);
+}
+
+[data-status='eher_nicht'] {
+  --s-text: var(--status-eher_nicht-text);
+  --s-flaeche: var(--status-eher_nicht-flaeche);
+  --s-rand: var(--status-eher_nicht-rand);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--abstand-2);
+  padding-block: var(--abstand-1);
+  padding-inline: var(--abstand-3) var(--abstand-4);
+  border: var(--rand-mittel) solid var(--s-rand);
+  border-radius: var(--radius-rund);
+  background: var(--s-flaeche);
+  color: var(--s-text);
+  font-weight: var(--gewicht-fett);
+  white-space: nowrap;
+}

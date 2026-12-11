@@ -1,0 +1,84 @@
+.auswahl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.auswahl__legende {
+  padding: 0;
+  margin-block-end: var(--abstand-2);
+  font-weight: var(--gewicht-mittel);
+}
+
+.auswahl__optionen {
+  display: grid;
+  gap: var(--abstand-3);
+}
+
+.auswahl--kompakt .auswahl__optionen {
+  grid-template-columns: repeat(auto-fit, minmax(var(--feld-breite-kurz), 1fr));
+}
+
+.wahl {
+  display: flex;
+  align-items: center;
+  gap: var(--abstand-4);
+  min-block-size: var(--ziel-gross);
+  padding-block: var(--abstand-3);
+  padding-inline: var(--abstand-4);
+  background: var(--farbe-flaeche);
+  border: var(--rand-mittel) solid var(--farbe-rand-stark);
+  border-radius: var(--radius-m);
+  cursor: pointer;
+  transition:
+    border-color var(--dauer-kurz) var(--kurve),
+    background-color var(--dauer-kurz) var(--kurve);
+}
+
+.wahl:hover {
+  border-color: var(--farbe-primaer);
+}
+
+.wahl:has(:checked) {
+  border-color: var(--farbe-primaer);
+  background: var(--farbe-primaer-hell);
+}
+
+.wahl:has(:focus-visible) {
+  box-shadow: var(--fokus-ring);
+}
+
+.auswahl--fehler .wahl {
+  border-color: var(--farbe-fehler);
+}
+
+.wahl__eingabe {
+  flex: none;
+  inline-size: var(--icon-m);
+  block-size: var(--icon-m);
+  margin: 0;
+  accent-color: var(--farbe-primaer);
+  cursor: pointer;
+}
+
+.wahl__eingabe:focus-visible {
+  box-shadow: none;
+}
+
+.wahl__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.wahl__titel {
+  font-weight: var(--gewicht-mittel);
+}
+
+.wahl__hilfe {
+  font-size: var(--schrift-s);
+  color: var(--farbe-text-leise);
+}

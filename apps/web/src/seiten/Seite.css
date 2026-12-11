@@ -1,0 +1,40 @@
+.seitentitel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-2);
+}
+
+.seitentitel__vorspann {
+  font-size: var(--schrift-s);
+  font-weight: var(--gewicht-fett);
+  color: var(--farbe-akzent);
+  text-transform: uppercase;
+  letter-spacing: var(--laufweite-weit);
+}
+
+.seitentitel h1 {
+  scroll-margin-block-start: var(--abstand-6);
+}
+
+.seite {
+  display: flex;
+  flex-direction: column;
+  gap: var(--abstand-6);
+  max-inline-size: var(--inhalt-breite);
+  margin-inline: auto;
+}
+
+.seite--breit {
+  max-inline-size: var(--seite-breite);
+}
+
+.aktionsleiste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--abstand-3);
+}
+
+.aktionsleiste__rechts {
+  margin-inline-start: auto;
+}

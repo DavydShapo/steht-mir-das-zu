@@ -1,0 +1,66 @@
+.kopf {
+  border-block-end: var(--rand-duenn) solid var(--farbe-rand);
+  background: var(--farbe-flaeche);
+}
+
+.kopf__innen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--abstand-3) var(--abstand-5);
+  max-inline-size: var(--seite-breite);
+  margin-inline: auto;
+  padding-block: var(--abstand-3);
+  padding-inline: var(--abstand-4);
+}
+
+.kopf__marke {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--abstand-3);
+  min-block-size: var(--ziel-min);
+  color: var(--farbe-text);
+  text-decoration: none;
+}
+
+.kopf__logo {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--ziel-min);
+  block-size: var(--ziel-min);
+  border-radius: var(--radius-m);
+  background: var(--farbe-primaer);
+}
+
+.kopf__logo svg {
+  inline-size: var(--icon-l);
+  block-size: var(--icon-l);
+  fill: none;
+  stroke: var(--farbe-auf-primaer);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kopf__text {
+  display: flex;
+  flex-direction: column;
+  line-height: var(--zeilenhoehe-eng);
+}
+
+.kopf__name {
+  font-size: var(--schrift-l);
+  font-weight: var(--gewicht-fett);
+}
+
+.kopf__untertitel {
+  font-size: var(--schrift-xs);
+  color: var(--farbe-text-leise);
+}
+
+.kopf__einstellungen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--abstand-3);
+}
