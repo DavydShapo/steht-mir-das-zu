@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // Absichtlich ohne DOM und ohne Node-Typen: Die Engine darf weder
+    // Browser- noch Node-APIs benutzen. Ein `window`, `document`,
+    // `localStorage` oder `process` im Engine-Code bricht den Typcheck.
+    "lib": ["ES2023"],
+    "types": [],
+    "noEmit": true
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts", "src/test-support"]
+}
