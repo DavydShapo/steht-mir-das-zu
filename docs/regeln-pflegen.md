@@ -10,7 +10,10 @@ Beträge und Grenzen ändern sich jedes Jahr. So bleiben die Regeln nachvollzieh
 ## Stand und offene Prüfungen (Dezember 2026)
 
 - Wohngeld 2027: Reform im Gesetzgebungsverfahren (Kabinett 6.7.2026, Koalitionseinigung 12.11.2026, noch nicht beschlossen). Die reguläre Erhöhung zum 1.1.2027 soll ausfallen, Mietenstufen werden neu zugeordnet. Sobald verkündet: Ordner `2027/` anlegen.
-- **Abgleich mit offiziellen Rechnern** (Wohngeldrechner des Bundes, KiZ-Lotse) steht noch aus – die Seiten waren aus der Entwicklungsumgebung nicht erreichbar. Referenzfälle A–E in `benefits/wohngeld.test.ts` bitte im offiziellen Rechner nachrechnen und die Ergebnisse hier eintragen.
+- **Abgleich mit offiziellen Rechnern** (Wohngeldrechner des Bundes, KiZ-Lotse) steht noch aus: `www.bmwsb.bund.de` und `www.arbeitsagentur.de` sind aus der Cloud-Umgebung gesperrt. Bis dahin gilt:
+  - Die Koeffizienten der Anlage 2 WoGG (Stand 1.1.2025) sind gegen zwei unabhängige Gesetzestexte (buzer.de, dejure.org) geprüft.
+  - `referenzen.test.ts` rechnet veröffentlichte Beispiele exakt nach: Berliner Mieterverein, Infoblatt 6001/25 (Wohngeld 263 €, mit den dort verwendeten Koeffizienten von 2023), und Merkblatt Kinderzuschlag der Familienkasse (Beispiele 2.2/1 und 2.2/2, Regelsätze 2020). Damit sind Rechenweg und Rundung bestätigt, nicht aber die aktuellen Beträge.
+  - Die Referenzfälle A–E in `benefits/wohngeld.test.ts` (290 / 722 / 407 / 361 / 122 €) sind Handrechnungen nach Anlage 3 WoGG. Bitte im offiziellen Rechner nachrechnen und hier eintragen.
 - Links zu Antragsstellen (`guidance.ts`) sind nicht automatisch geprüft.
 - PLZ-Bereiche in `orte.ts` sind Näherungen für die Kernstädte; die App lässt den Ort immer bestätigen.
 - Vereinfachungen (bewusst, im Ergebnis als Annahme sichtbar): Netto-Schätzung, Heizkosten-Schätzung, Angemessenheit der Miete, Grundsicherung im Alter ohne Grundrenten-Freibetrag, Abzüge nach § 16 WoGG je Einkommensart, kein Lastenzuschuss, keine Vermögensprüfung beim Wohngeld.
