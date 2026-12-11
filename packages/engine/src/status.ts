@@ -30,6 +30,7 @@ export interface Teilergebnis {
   /** Quellen-ids. */
   quellen: string[];
   offeneFragen: QuestionId[];
+  variante?: 'grundsicherungsgeld' | 'alter';
 }
 
 export function neuesTeilergebnis(id: BenefitId): Teilergebnis {

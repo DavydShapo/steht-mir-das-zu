@@ -13,8 +13,8 @@ const wg = (a: Parameters<typeof check>[0]) => check(a, STICHTAG).leistungen.fin
  * Y = Jahreseinkommen / 12
  * W = 1,15 · (M − (a + b·M + c·Y) · Y), auf volle Euro gerundet.
  *
- * Offen: Abgleich mit dem offiziellen Wohngeldrechner des Bundes (aus dieser
- * Umgebung nicht erreichbar) – siehe docs/pruefung.md.
+ * Offen: Abgleich mit dem offiziellen Wohngeldrechner des Bundes (aus der
+ * Entwicklungsumgebung nicht erreichbar) – siehe docs/regeln-pflegen.md.
  */
 describe('Wohngeldformel (Referenzfälle)', () => {
   it.each([
@@ -61,10 +61,13 @@ describe('Wohngeldformel (Referenzfälle)', () => {
   });
 
   it('ab 13 Personen: 65 € Zuschlag je weitere Person', () => {
-    const zwoelf = berechneWohngeld(rs, { personen: 12, mietstufe: 4, miete: 5000, jahreseinkommen: 30000 });
-    const vierzehn = berechneWohngeld(rs, { personen: 14, mietstufe: 4, miete: 5000, jahreseinkommen: 30000 });
+    // Gleiche Miete unterhalb beider Höchstbeträge → Unterschied nur durch Zuschlag und Heizkostenentlastung.
+    const zwoelf = berechneWohngeld(rs, { personen: 12, mietstufe: 4, miete: 1000, jahreseinkommen: 30000 });
+    const vierzehn = berechneWohngeld(rs, { personen: 14, mietstufe: 4, miete: 1000, jahreseinkommen: 30000 });
+    const heizDiff = 2 * 27.6;
+    const formel12 = Math.round(1.15 * (zwoelf.M + heizDiff - (-0.12 + 1.107e-4 * (zwoelf.M + heizDiff) + 2.21e-5 * zwoelf.Y) * zwoelf.Y));
     expect(zwoelf.wohngeld).toBeGreaterThan(0);
-    expect(vierzehn.wohngeld).toBeGreaterThanOrEqual(zwoelf.wohngeld + 2 * 65 - 1);
+    expect(vierzehn.wohngeld).toBe(Math.min(formel12 + 2 * 65, vierzehn.M));
   });
 });
 
@@ -74,9 +77,11 @@ describe('Einkommen nach WoGG', () => {
     expect(r.abzugProzent).toBe(30);
     expect(r.jahr).toBeCloseTo((24000 - 1230) * 0.7, 6);
   });
-  it('Minijob (bis 603 €): nur Rentenversicherung, 10 %', () => {
+  it('Minijob (bis 603 €): nur Rentenversicherung, 10 %; bis ca. 1.350 € keine Lohnsteuer, 20 %', () => {
     expect(wohngeldEinkommenPerson(rs, { erwerbBrutto: 603 }).abzugProzent).toBe(10);
-    expect(wohngeldEinkommenPerson(rs, { erwerbBrutto: 604 }).abzugProzent).toBe(30);
+    expect(wohngeldEinkommenPerson(rs, { erwerbBrutto: 604 }).abzugProzent).toBe(20);
+    expect(wohngeldEinkommenPerson(rs, { erwerbBrutto: 1350 }).abzugProzent).toBe(20);
+    expect(wohngeldEinkommenPerson(rs, { erwerbBrutto: 1351 }).abzugProzent).toBe(30);
   });
   it('Rente: Pauschbetrag 102 €, 10 % (Kranken-/Pflegeversicherung)', () => {
     const r = wohngeldEinkommenPerson(rs, { rente: 1000 });

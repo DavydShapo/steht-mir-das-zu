@@ -1,4 +1,4 @@
-import type { GrundsicherungRechnung } from './benefits/grundsicherung.ts';
+import type { GrundsicherungAusschluss, GrundsicherungRechnung } from './benefits/grundsicherung.ts';
 import type { KizRechnung } from './benefits/kinderzuschlag.ts';
 import type { RuleSet } from './rules/schema.ts';
 import { deckeln, euro, neuesTeilergebnis, staerke, type Teilergebnis } from './status.ts';
@@ -84,56 +84,91 @@ export interface Zwischenergebnisse {
   grundsicherung: Teilergebnis;
   kiz?: KizRechnung | undefined;
   gs?: GrundsicherungRechnung | undefined;
+  /** Grundsicherung scheidet unabhängig vom Einkommen aus (Vermögen, Studium). */
+  gsAusschluss?: GrundsicherungAusschluss | undefined;
 }
+
+/** Anteil des Bedarfs, den Einkommen (ohne Freibeträge) + Wohngeld mindestens decken muss, damit Wohngeld plausibel bleibt. */
+const PLAUSIBILITAET = 0.8;
 
 /**
  * Zentrale Wechselwirkungs-Prüfung zwischen Wohngeld, Kinderzuschlag und
  * Grundsicherung (Vorrangprüfung nach § 12a SGB II, § 7 WoGG, § 6a BKGG).
  *
  * Idee: Reichen Einkommen + Wohngeld + Kinderzuschlag, um den Bedarf zu
- * decken, gehen diese vor. Reichen sie nicht, kommt Grundsicherung in Frage –
- * dann gibt es kein Wohngeld und keinen Kinderzuschlag.
+ * decken, gehen diese vor. Reichen sie nicht, kommt Grundsicherung in Frage.
+ * Wohngeld wird dabei nur verdrängt, wenn Grundsicherung selbst in Frage
+ * kommt und das Geld auch ohne Erwerbsfreibeträge klar nicht reicht.
  */
 export function vorrangPruefung(rs: RuleSet, a: Answers, z: Zwischenergebnisse): void {
   const { wohngeld: wg, kinderzuschlag: kiz, grundsicherung: gs } = z;
   const r = z.gs;
   if (!r || gs.status === 'unklar') return;
 
-  const wgB = betragOderNull(wg);
-  const kizB = betragOderNull(kiz);
   const quellenWG = MATRIX.wohngeld.grundsicherung.quellen;
   const quellenKiz = MATRIX.kinderzuschlag.grundsicherung.quellen;
   const bezug = a.bezugGrundsicherung === 'ja';
 
-  if (r.luecke.max <= 0) {
-    // Eigenes Einkommen reicht schon ohne Wohngeld/KiZ.
+  // 1. Grundsicherung scheidet aus anderen Gründen aus → sie verdrängt nichts.
+  if (z.gsAusschluss) {
+    if (r.luecke.max > 0) {
+      for (const t of [wg, kiz]) {
+        if (!aktiv(t.status)) continue;
+        setze(t, deckeln(t.status, 'moeglich'), { key: 'ww.plausibilitaet' }, ['wogg_21_verm']);
+        t.einschaetzung = true;
+      }
+    }
     return;
   }
 
+  // 2. Eigenes Einkommen reicht schon ohne Wohngeld/KiZ.
+  if (r.luecke.max <= 0) {
+    if (bezug) {
+      gs.status = 'moeglich';
+      gs.einschaetzung = true;
+      hinweis(gs, { key: 'ww.bezugTrotzDeckung' }, []);
+      if (aktiv(wg.status)) hinweis(wg, MATRIX.wohngeld.grundsicherung.grund, quellenWG);
+      if (aktiv(kiz.status)) hinweis(kiz, MATRIX.kinderzuschlag.grundsicherung.grund, quellenKiz);
+    }
+    return;
+  }
+
+  // 3. Wohngeld/Lastenzuschuss nicht berechnet → abhängige Entscheidungen nur als Einschätzung.
+  if (wg.status === 'unklar') {
+    if (aktiv(kiz.status)) {
+      setze(kiz, deckeln(kiz.status, 'moeglich'), { key: 'ww.wohngeldUnklar' }, quellenKiz);
+      kiz.einschaetzung = true;
+    }
+    setze(gs, deckeln(gs.status, 'moeglich'), { key: 'ww.wohngeldUnklar' }, quellenWG);
+    return;
+  }
+
+  const wgB = betragOderNull(wg);
+  const kizB = betragOderNull(kiz);
   // Lücke nach Wohngeld und KiZ.
   const restMax = r.luecke.max - wgB.min - kizB.min;
   const restMin = r.luecke.min - wgB.max - kizB.max;
   const vorrangAktiv = aktiv(wg.status) || aktiv(kiz.status);
 
+  // 4. Wohngeld/KiZ schließen die Lücke sicher → keine Grundsicherung.
   if (vorrangAktiv && restMax <= 0) {
     setze(gs, 'eher_nicht', { key: bezug ? 'ww.vorrangReichtBeiBezug' : 'ww.vorrangReicht' }, [...quellenWG, ...quellenKiz]);
     delete gs.betrag;
-    // Die Lücke wird durch Wohngeld/KiZ geschlossen – Text entsprechend anpassen.
     gs.gruende = gs.gruende.map((g) => (g.key === 'gs.luecke' ? { ...g, key: 'gs.lueckeOhneVorrang' } : g));
     if (aktiv(wg.status)) hinweis(wg, { key: 'ww.verhindertGrundsicherung' }, quellenWG);
     if (aktiv(kiz.status)) hinweis(kiz, { key: 'ww.verhindertGrundsicherung' }, quellenKiz);
     return;
   }
 
+  // 5. Erweiterter Zugang zum KiZ (§ 6a Abs. 1a BKGG): höchstens 100 € fehlen, kein laufender Bezug.
   const erweiterterZugang =
+    !bezug &&
     z.kiz !== undefined &&
     aktiv(kiz.status) &&
     restMin > 0 &&
     restMax <= rs.kinderzuschlag.erweiterterZugangGrenze.wert &&
     z.kiz.freibetraege >= rs.kinderzuschlag.erweiterterZugangGrenze.wert;
-
   if (erweiterterZugang) {
-    // § 6a Abs. 1a BKGG: Wahlrecht, wenn höchstens 100 € fehlen.
     setze(kiz, deckeln(kiz.status, 'moeglich'), { key: 'ww.erweiterterZugang', params: { grenze: rs.kinderzuschlag.erweiterterZugangGrenze.wert } }, quellenKiz);
     kiz.einschaetzung = true;
     if (aktiv(wg.status)) {
@@ -144,15 +179,25 @@ export function vorrangPruefung(rs: RuleSet, a: Answers, z: Zwischenergebnisse):
     return;
   }
 
+  // 6. Auch mit Wohngeld + KiZ bleibt sicher eine Lücke.
   if (!vorrangAktiv || restMin > 0) {
-    // Auch mit Wohngeld + KiZ bleibt eine Lücke → Grundsicherung statt Wohngeld/KiZ.
-    if (aktiv(wg.status)) {
-      setze(wg, 'eher_nicht', { key: 'ww.grundsicherungStattWohngeld' }, quellenWG);
-      delete wg.betrag;
-    }
+    // KiZ setzt voraus, dass der Bedarf gedeckt ist (§ 6a Abs. 1 Nr. 3 BKGG) → streng.
     if (aktiv(kiz.status)) {
       setze(kiz, 'eher_nicht', { key: 'ww.kizReichtNicht' }, quellenKiz);
       delete kiz.betrag;
+    }
+    // Wohngeld: Die Lücke entsteht oft nur durch Erwerbsfreibeträge. Deckt das Einkommen
+    // ohne Freibeträge plus Wohngeld den Bedarf weitgehend, bleibt Wohngeld eine Option.
+    const plausibel = aktiv(wg.status) && r.einkommenOhneFreibetrag.max + wgB.max >= PLAUSIBILITAET * r.bedarf;
+    if (plausibel) {
+      setze(wg, deckeln(wg.status, 'moeglich'), { key: 'ww.wahlrechtWohngeld' }, quellenWG);
+      wg.einschaetzung = true;
+      hinweis(gs, { key: 'ww.wahlrechtWohngeld' }, quellenWG);
+      return;
+    }
+    if (aktiv(wg.status)) {
+      setze(wg, 'eher_nicht', { key: 'ww.grundsicherungStattWohngeld' }, quellenWG);
+      delete wg.betrag;
     }
     if (vorrangAktiv) hinweis(gs, { key: 'ww.vorrangReichtNicht', params: { rest: euro(restMin) } }, [...quellenWG, ...quellenKiz]);
     if (bezug && gs.status === 'moeglich') {
@@ -163,7 +208,7 @@ export function vorrangPruefung(rs: RuleSet, a: Answers, z: Zwischenergebnisse):
     return;
   }
 
-  // Grenzfall: Je nach genauen Zahlen reicht es knapp oder knapp nicht.
+  // 7. Grenzfall: Je nach genauen Zahlen reicht es knapp oder knapp nicht.
   for (const t of [wg, kiz]) {
     if (aktiv(t.status)) {
       setze(t, deckeln(t.status, 'moeglich'), { key: 'ww.knapp' }, t === wg ? quellenWG : quellenKiz);
@@ -176,10 +221,12 @@ export function vorrangPruefung(rs: RuleSet, a: Answers, z: Zwischenergebnisse):
 /** Kinder, für die Bildung und Teilhabe in Frage kommt (unter 25, nicht ohne Schule/Kita ab 18). */
 function butKinder(rs: RuleSet, a: Answers) {
   const bt = rs.bildungTeilhabe;
-  const kinder = a.kinder.filter((k) => k.alter < bt.altersgrenze.wert && !(k.alter >= 18 && k.betreuung === 'keine'));
+  // Unter 18 immer; 18–24 nur als Schülerin/Schüler (Schulbedarf, Mittagessen, Lernförderung).
+  const kinder = a.kinder.filter((k) => k.alter < 18 || (k.alter < bt.altersgrenze.wert && (k.betreuung === 'schule' || k.betreuung === undefined)));
   const teilhabe = kinder.filter((k) => k.alter < bt.altersgrenzeTeilhabe.wert).length;
-  const schule = kinder.filter((k) => k.betreuung === 'schule' || (k.betreuung === undefined && k.alter >= 6 && k.alter < 18)).length;
-  return { anzahl: kinder.length, teilhabe, schule };
+  const schule = kinder.filter((k) => k.betreuung === 'schule' || (k.betreuung === undefined && k.alter >= 6)).length;
+  const unklar = kinder.some((k) => k.alter >= 18 && k.betreuung === undefined);
+  return { anzahl: kinder.length, teilhabe, schule, unklar };
 }
 
 /** Bildung und Teilhabe hängt von den anderen Leistungen ab (nach der Vorrangprüfung). */
@@ -194,7 +241,11 @@ export function pruefeBildungTeilhabe(rs: RuleSet, a: Answers, z: Zwischenergebn
     return t;
   }
   const monat = k.teilhabe * bt.teilhabeMonat.wert + (k.schule * bt.schulbedarfJahr.wert) / 12;
-  const betrag = { min: 0, max: euro(monat) };
+  const betrag = monat > 0 ? { min: 0, max: euro(monat) } : undefined;
+  if (k.unklar) {
+    t.annahmen.push({ key: 'annahme.volljaehrigSchule' });
+    t.einschaetzung = true;
+  }
   if (a.kinder.some((c) => c.betreuung === undefined)) t.offeneFragen.push('betreuung');
 
   const basen: BenefitId[] = ['grundsicherung', 'kinderzuschlag', 'wohngeld'];
@@ -206,8 +257,8 @@ export function pruefeBildungTeilhabe(rs: RuleSet, a: Answers, z: Zwischenergebn
 
   if (beste) {
     t.status = beste.status;
-    t.einschaetzung = beste.einschaetzung;
-    t.betrag = betrag;
+    t.einschaetzung ||= beste.einschaetzung;
+    if (betrag) t.betrag = betrag;
     t.gruende.push({ key: 'but.ueber', params: { basis: beste.id } });
     t.wechselwirkungen.push(MATRIX.bildung_teilhabe[beste.id as Exclude<BenefitId, 'bildung_teilhabe'>].grund);
     for (const q of MATRIX.bildung_teilhabe[beste.id as Exclude<BenefitId, 'bildung_teilhabe'>].quellen) if (!t.quellen.includes(q)) t.quellen.push(q);
@@ -222,10 +273,10 @@ export function pruefeBildungTeilhabe(rs: RuleSet, a: Answers, z: Zwischenergebn
 
   // Best Guess: Einkommen deckt den Bedarf, aber nicht zusätzlich die BuT-Bedarfe.
   const r = z.gs;
-  if (r && r.luecke.max > -monat) {
+  if (r && !z.gsAusschluss && r.luecke.max <= 0 && r.luecke.max > -monat) {
     t.status = 'moeglich';
     t.einschaetzung = true;
-    t.betrag = betrag;
+    if (betrag) t.betrag = betrag;
     t.gruende.push({ key: 'but.nurBuT' });
     return t;
   }

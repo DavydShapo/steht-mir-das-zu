@@ -60,27 +60,55 @@ export function erwerbsfreibetrag(gs: GrundsicherungRegeln, brutto: number, mitK
   return fb;
 }
 
-/** Netto-Schätzung, wenn nur Brutto bekannt ist: Minijob = brutto, sonst 72–85 %. */
+/**
+ * Netto-Schätzung, wenn nur Brutto bekannt ist (bewusst breite Spanne):
+ * Minijob = brutto, Übergangsbereich (Midijob) 80–95 %, darüber 65–85 %.
+ */
 export function nettoSpanne(rs: RuleSet, adult: Adult): { netto: Range; geschaetzt: boolean } {
   const brutto = num(adult.erwerbBrutto);
   if (adult.erwerbNetto !== undefined) return { netto: punkt(num(adult.erwerbNetto)), geschaetzt: false };
   if (brutto <= rs.wohngeld.minijobGrenze.wert) return { netto: punkt(brutto), geschaetzt: brutto > 0 };
-  return { netto: range(brutto * 0.72, brutto * 0.85), geschaetzt: true };
+  if (brutto <= rs.grundsicherung.midijobGrenze.wert) return { netto: range(brutto * 0.8, brutto * 0.95), geschaetzt: true };
+  return { netto: range(brutto * 0.65, brutto * 0.85), geschaetzt: true };
+}
+
+export interface BereinigtesEinkommen {
+  /** Gesamtes anrechenbares Einkommen (Erwerb nach Freibetrag + übriges). */
+  readonly betrag: Range;
+  /** Davon Erwerbseinkommen (nach Freibetrag). */
+  readonly erwerb: Range;
+  /** Davon übriges Einkommen (Rente, ALG I, Elterngeld, sonstiges). */
+  readonly uebrig: number;
+  /** Einkommen OHNE Erwerbsfreibetrag (Netto + übriges) – für die Plausibilität beim Wohngeld. */
+  readonly ohneFreibetrag: Range;
+  readonly freibetrag: number;
+  readonly geschaetzt: boolean;
 }
 
 /**
- * Anrechenbares Einkommen eines Erwachsenen nach SGB II (vereinfacht):
+ * Anrechenbares Einkommen eines Erwachsenen nach SGB II / SGB XII (vereinfacht):
  * Netto − Erwerbsfreibetrag + übriges Einkommen − Versicherungspauschale.
+ * Renten werden brutto abgefragt: der Beitrag zur Kranken-/Pflegeversicherung
+ * wird pauschal abgezogen.
  */
-export function bereinigtesEinkommen(rs: RuleSet, adult: Adult, mitKind: boolean): { betrag: Range; freibetrag: number; geschaetzt: boolean } {
+export function bereinigtesEinkommen(rs: RuleSet, adult: Adult, mitKind: boolean): BereinigtesEinkommen {
   const gs = rs.grundsicherung;
   const brutto = num(adult.erwerbBrutto);
   const { netto, geschaetzt } = nettoSpanne(rs, adult);
   const fb = erwerbsfreibetrag(gs, brutto, mitKind);
   const erwerb = mapR(netto, (n) => Math.max(0, n - fb));
-  const uebrig = num(adult.rente) + num(adult.lohnersatz) + num(adult.sonstiges);
-  const pauschale = brutto > 0 ? 0 : Math.min(uebrig, gs.versicherungspauschale.wert);
-  return { betrag: addR(erwerb, punkt(uebrig - pauschale)), freibetrag: fb, geschaetzt };
+  const rente = num(adult.rente) * (1 - gs.renteKvPvProzent.wert / 100);
+  const roh = rente + num(adult.lohnersatz) + num(adult.sonstiges);
+  const pauschale = brutto > 0 ? 0 : Math.min(roh, gs.versicherungspauschale.wert);
+  const uebrig = roh - pauschale;
+  return {
+    betrag: addR(erwerb, punkt(uebrig)),
+    erwerb,
+    uebrig,
+    ohneFreibetrag: addR(netto, punkt(uebrig)),
+    freibetrag: fb,
+    geschaetzt,
+  };
 }
 
 export function bruttoEinkommenEltern(a: Answers): number {

@@ -54,7 +54,7 @@ describe('Einschätzungen (Best Guess)', () => {
     // Synthetische Lage: keine Basis-Leistung, Einkommen nur 10 € über dem Bedarf.
     const a = haushalt({ erwachsene: [{ erwerbBrutto: 3000 }], kinder: [{ alter: 9, betreuung: 'schule' }], kaltmiete: 600 });
     const leer = (id: 'wohngeld' | 'kinderzuschlag' | 'grundsicherung') => ({ ...neuesTeilergebnis(id), status: 'eher_nicht' as const });
-    const z = { wohngeld: leer('wohngeld'), kinderzuschlag: leer('kinderzuschlag'), grundsicherung: leer('grundsicherung'), gs: { variante: 'grundsicherungsgeld' as const, bedarf: 1500, einkommen: { min: 1510, max: 1510 }, luecke: { min: -10, max: -10 } } };
+    const z = { wohngeld: leer('wohngeld'), kinderzuschlag: leer('kinderzuschlag'), grundsicherung: leer('grundsicherung'), gs: { variante: 'grundsicherungsgeld' as const, bedarf: 1500, einkommen: { min: 1510, max: 1510 }, einkommenOhneFreibetrag: { min: 1510, max: 1510 }, luecke: { min: -10, max: -10 }, geschaetzt: false } };
     const t = pruefeBildungTeilhabe(regeln2026, a, z);
     expect(t.gruende[0]?.key).toBe('but.nurBuT');
     expect(t.einschaetzung).toBe(true);

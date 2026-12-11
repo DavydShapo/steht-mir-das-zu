@@ -75,3 +75,23 @@ describe('Kinderzuschlag', () => {
     expect(check(a, STICHTAG).leistungen.find((l) => l.id === 'kinderzuschlag')?.status).toBe('eher_nicht');
   });
 });
+
+describe('Minderung nach Einkommensart (§ 6a Abs. 6 BKGG, Review-Befund 3)', () => {
+  const basis = { kinder: [{ alter: 4 }, { alter: 8 }], kaltmiete: 900, heizkosten: 150 } as const;
+  it('nur ALG I über dem Bedarf: mindert voll → kein KiZ', () => {
+    const r = berechneKiz(rs, haushalt({ ...basis, erwachsene: [{ lohnersatz: 2400 }, {}] }));
+    // Elternbedarf 2·506 + 71 % · 1.050 = 1.757,50; Einkommen 2.370 → Überschuss 612,50 > 594
+    expect(r.kiz.max).toBe(0);
+  });
+  it('ALG I knapp über dem Bedarf: volle Minderung statt 45 %', () => {
+    const r = berechneKiz(rs, haushalt({ ...basis, erwachsene: [{ lohnersatz: 2000 }, {}] }));
+    const ueber = 2000 - 30 - (2 * 506 + 0.71 * 1050);
+    expect(r.kiz.min).toBe(Math.round(594 - ueber));
+  });
+  it('gemischt: Lohn mindert zu 45 %, ALG I unterhalb des Bedarfs nicht voll', () => {
+    const r = berechneKiz(rs, haushalt({ ...basis, erwachsene: [{ erwerbBrutto: 2500, erwerbNetto: 1900 }, { lohnersatz: 300 }] }));
+    const bedarf = 2 * 506 + 0.71 * 1050;
+    const einkommen = 1900 - 378 + (300 - 30); // 30 € Versicherungspauschale beim ALG I
+    expect(r.kiz.min).toBe(Math.round(594 - 0.45 * (einkommen - bedarf)));
+  });
+});

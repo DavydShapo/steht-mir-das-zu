@@ -20,8 +20,8 @@ export const en: Record<MessageKey, string> = {
   'regeln.hinweis.grundsicherungsgeld': 'Since 1 July 2026, Bürgergeld is called “Grundsicherungsgeld”.',
   'regeln.hinweis.wohngeld2027':
     'The government plans changes to housing benefit for 2027. The law has not been passed yet. We use the 2026 values.',
-  'regeln.hinweis.veraltet': 'Our rules are only valid until {bis}. Newer values are missing – the result may differ.',
-  'regeln.hinweis.zuFrueh': 'Our rules only apply from {ab}.',
+  'regeln.hinweis.veraltet': 'Our rules are only valid until {bis:datum}. Newer values are missing – the result may differ.',
+  'regeln.hinweis.zuFrueh': 'Our rules only apply from {ab:datum}.',
 
   'grund.angabenFehlen': 'We still need more information for this.',
   'grund.vermoegen': 'You said your savings are above the allowed limits. In that case this benefit is usually not paid.',
@@ -94,11 +94,24 @@ export const en: Record<MessageKey, string> = {
     'Assessment: your income just covers the basics, but not school supplies, trips or lunch. In that case the package alone may be paid.',
   'but.keineBasis': 'Without basic income support, child supplement or housing benefit the package is usually not paid.',
 
+  'ww.plausibilitaet': "Housing benefit has its own, higher savings limits and does not always exclude students. The office will still ask how you cover your living costs.",
+  'ww.bezugTrotzDeckung': "You said you receive this benefit. By your numbers, your income is enough. Have your notice checked, e.g. by a social counselling service.",
+  'ww.wohngeldUnklar': "This depends on how much housing benefit or homeowner subsidy you get. We cannot calculate that yet.",
+  'ww.wahlrechtWohngeld': "After allowances there is a gap on paper. Housing benefit may still fit – the office checks whether you can live on it. You may also apply for basic income support; get advice on what is better.",
+  'gs.studium': "Students usually do not get basic income support. There are exceptions, e.g. additional needs.",
+  'annahme.keineLohnsteuer': "We assume no income tax is deducted from your wage (tax class I). Otherwise housing benefit is a bit lower.",
+  'annahme.grundrente': "If you have at least 33 years of basic pension periods, part of your pension is exempt. We did not include that – housing benefit may be higher.",
+  'annahme.regelaltersgrenze': "In 2026 the retirement age is 66 years and a few months. Whether the job centre or the social welfare office is responsible depends on your birth month.",
+  'annahme.renteKvPv': "We deducted about {prozent} % of the pension for health and care insurance.",
+  'annahme.kindUeber25': "Children aged 25 and over no longer belong to your household for basic income support. They can apply themselves.",
+  'annahme.volljaehrigSchule': "We assume your adult child still goes to school.",
+  'leistung.grundsicherung.alter.kurz': "Money to live on at retirement age when pension and other help are not enough",
+  'antrag.grundsicherung.alter.wo': "Social welfare office of your city or district. The pension insurance also accepts the application.",
   'antrag.wohngeld.wo': 'Housing benefit office of your city, municipality or district. Many places offer an online application.',
   'antrag.kinderzuschlag.wo': 'Family benefits office (Familienkasse) of the Federal Employment Agency – easiest online.',
   'antrag.bildung_teilhabe.wo':
     'With basic income support: at the job centre. With child supplement or housing benefit: at the education and participation office of your city or district.',
-  'antrag.grundsicherung.wo': 'Job centre (Grundsicherungsgeld) or social welfare office (basic income support in old age).',
+  'antrag.grundsicherung.wo': 'Job centre of your city or district – also online.',
 
   'frist.abAntragsmonat':
     'Money is usually only paid from the month you apply. So apply soon – if needed, first with an informal letter.',

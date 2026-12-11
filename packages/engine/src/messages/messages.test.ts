@@ -37,10 +37,13 @@ describe('Texte', () => {
     expect(formatiere('de', { key: 'gs.luecke', params: { betragMin: 10, betragMax: 10 } })).toBe('Es fehlen etwa 10\u00a0€ im Monat.');
     expect(formatiere('de', { key: 'gs.luecke', params: { betragMin: 10, betragMax: 1200 } })).toBe('Es fehlen etwa 10\u00a0€ – 1.200\u00a0€ im Monat.');
     expect(euroFormat('en', 19.2)).toBe('€19.20');
+    expect(formatiere('de', { key: 'regeln.hinweis.veraltet', params: { bis: '2026-12-31' } })).toContain('31. Dezember 2026');
+    expect(formatiere('en', { key: 'regeln.hinweis.veraltet', params: { bis: '2026-12-31' } })).toContain('31 December 2026');
   });
 
   it('formloser Antrag ist immer Deutsch und nennt die Leistung', () => {
     expect(formloserAntrag('wohngeld')).toMatch(/^Antrag auf Wohngeld\n/);
     expect(formloserAntrag('bildung_teilhabe')).toContain('hiermit beantrage ich Bildungs- und Teilhabepaket');
+    expect(formloserAntrag('grundsicherung', 'alter')).toMatch(/^Antrag auf Grundsicherung im Alter\n/);
   });
 });

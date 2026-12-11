@@ -204,6 +204,46 @@ export const quellen2026 = {
     gueltigAb: '2025-01-01',
     geprueftAm: GEPRUEFT,
   },
+  estg_32a: {
+    id: 'estg_32a',
+    title: '§ 32a EStG (Grundfreibetrag 2026) – Näherung: bis ca. 1.350 € brutto im Monat keine Lohnsteuer (Steuerklasse I)',
+    url: 'https://www.gesetze-im-internet.de/estg/__32a.html',
+    level: 'bund',
+    gueltigAb: '2026-01-01',
+    geprueftAm: GEPRUEFT,
+  },
+  sgb5_249a: {
+    id: 'sgb5_249a',
+    title: '§ 249a SGB V, § 59 SGB XI (Kranken- und Pflegeversicherung auf Renten, ca. 12 %)',
+    url: 'https://www.gesetze-im-internet.de/sgb_5/__249a.html',
+    level: 'bund',
+    gueltigAb: '2026-01-01',
+    geprueftAm: GEPRUEFT,
+  },
+  sgb6_235: {
+    id: 'sgb6_235',
+    title: '§ 235 SGB VI (Regelaltersgrenze steigt stufenweise auf 67)',
+    url: 'https://www.gesetze-im-internet.de/sgb_6/__235.html',
+    level: 'bund',
+    gueltigAb: '2026-01-01',
+    geprueftAm: GEPRUEFT,
+  },
+  sgb2_7: {
+    id: 'sgb2_7',
+    title: '§ 7 Abs. 3 und 5 SGB II (Bedarfsgemeinschaft; Ausschluss bei Studium/Ausbildung)',
+    url: 'https://www.gesetze-im-internet.de/sgb_2/__7.html',
+    level: 'bund',
+    gueltigAb: '2023-01-01',
+    geprueftAm: GEPRUEFT,
+  },
+  wogg_21_verm: {
+    id: 'wogg_21_verm',
+    title: '§ 21 Nr. 3 WoGG (kein Wohngeld bei erheblichem Vermögen – eigene, höhere Grenze)',
+    url: 'https://www.gesetze-im-internet.de/wogg/__21.html',
+    level: 'bund',
+    gueltigAb: '2023-01-01',
+    geprueftAm: GEPRUEFT,
+  },
 } as const satisfies Record<string, Source>;
 
 export type QuelleId2026 = keyof typeof quellen2026;

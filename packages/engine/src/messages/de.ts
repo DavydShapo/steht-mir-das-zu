@@ -22,8 +22,8 @@ export const de = {
   'regeln.hinweis.grundsicherungsgeld': 'Seit 1. Juli 2026 heißt das Bürgergeld „Grundsicherungsgeld“.',
   'regeln.hinweis.wohngeld2027':
     'Für 2027 plant die Bundesregierung Änderungen beim Wohngeld. Das Gesetz ist noch nicht beschlossen. Wir rechnen mit den Werten von 2026.',
-  'regeln.hinweis.veraltet': 'Unsere Regeln gelten nur bis {bis}. Neuere Werte fehlen noch – das Ergebnis kann abweichen.',
-  'regeln.hinweis.zuFrueh': 'Unsere Regeln gelten erst ab {ab}.',
+  'regeln.hinweis.veraltet': 'Unsere Regeln gelten nur bis {bis:datum}. Neuere Werte fehlen noch – das Ergebnis kann abweichen.',
+  'regeln.hinweis.zuFrueh': 'Unsere Regeln gelten erst ab {ab:datum}.',
 
   'grund.angabenFehlen': 'Dafür fehlen noch Angaben.',
   'grund.vermoegen': 'Du hast angegeben, dass dein Vermögen über den Freigrenzen liegt. Dann gibt es diese Leistung meist nicht.',
@@ -96,12 +96,25 @@ export const de = {
     'Einschätzung: Euer Einkommen reicht knapp für das Nötigste, aber nicht für Schulsachen, Ausflüge oder Mittagessen. Dann kann es Bildung und Teilhabe allein geben.',
   'but.keineBasis': 'Ohne Grundsicherung, Kinderzuschlag oder Wohngeld gibt es Bildung und Teilhabe meist nicht.',
 
+  'ww.plausibilitaet': "Wohngeld hat eigene, höhere Grenzen beim Vermögen und schließt ein Studium nicht immer aus. Die Wohngeldstelle fragt aber, wie ihr euren Lebensunterhalt bestreitet.",
+  'ww.bezugTrotzDeckung': "Du hast angegeben, dass du diese Leistung bekommst. Nach deinen Zahlen reicht euer Einkommen aber. Lass deinen Bescheid prüfen, z. B. bei einer Sozialberatung.",
+  'ww.wohngeldUnklar': "Das hängt davon ab, wie viel Wohngeld oder Lastenzuschuss du bekommst. Das können wir noch nicht berechnen.",
+  'ww.wahlrechtWohngeld': "Nach Abzug von Freibeträgen bleibt rechnerisch eine Lücke. Wohngeld kann trotzdem passen – die Wohngeldstelle prüft, ob ihr davon leben könnt. Du kannst auch Grundsicherung beantragen; lass dich beraten, was besser ist.",
+  'gs.studium': "Wer studiert, bekommt meist kein Grundsicherungsgeld. Es gibt Ausnahmen, z. B. Mehrbedarfe.",
+  'annahme.keineLohnsteuer': "Wir nehmen an, dass bei deinem Lohn keine Lohnsteuer anfällt (Steuerklasse I). Sonst wird das Wohngeld etwas niedriger.",
+  'annahme.grundrente': "Hast du mindestens 33 Jahre Grundrentenzeiten, gibt es einen Freibetrag auf die Rente. Den haben wir nicht berücksichtigt – das Wohngeld kann dann höher sein.",
+  'annahme.regelaltersgrenze': "Die Altersgrenze für die Rente liegt 2026 bei 66 Jahren und einigen Monaten. Ob Jobcenter oder Sozialamt zuständig ist, hängt vom Geburtsmonat ab.",
+  'annahme.renteKvPv': "Von der Rente haben wir etwa {prozent} % für Kranken- und Pflegeversicherung abgezogen.",
+  'annahme.kindUeber25': "Kinder ab 25 zählen bei der Grundsicherung nicht mehr zu eurer Bedarfsgemeinschaft. Sie können selbst Leistungen beantragen.",
+  'annahme.volljaehrigSchule': "Wir nehmen an, dass dein volljähriges Kind noch zur Schule geht.",
+  'leistung.grundsicherung.alter.kurz': "Geld zum Leben im Rentenalter, wenn Rente und andere Hilfen nicht reichen",
+  'antrag.grundsicherung.alter.wo': "Sozialamt deiner Stadt oder deines Kreises. Auch die Rentenversicherung nimmt den Antrag an.",
   // Antrag: Wo, Unterlagen, Fristen
   'antrag.wohngeld.wo': 'Wohngeldstelle deiner Stadt, deiner Gemeinde oder deines Kreises. Viele Orte haben einen Online-Antrag.',
   'antrag.kinderzuschlag.wo': 'Familienkasse der Bundesagentur für Arbeit – am einfachsten online.',
   'antrag.bildung_teilhabe.wo':
     'Mit Grundsicherungsgeld: beim Jobcenter. Mit Kinderzuschlag oder Wohngeld: bei der Stelle für Bildung und Teilhabe deiner Stadt oder deines Kreises.',
-  'antrag.grundsicherung.wo': 'Jobcenter (Grundsicherungsgeld) oder Sozialamt (Grundsicherung im Alter).',
+  'antrag.grundsicherung.wo': 'Jobcenter deiner Stadt oder deines Kreises – auch online.',
 
   'frist.abAntragsmonat':
     'Geld gibt es meist erst ab dem Monat, in dem du den Antrag stellst. Stell ihn deshalb bald – zur Not erst formlos.',

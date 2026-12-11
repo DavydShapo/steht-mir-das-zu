@@ -31,6 +31,8 @@ export interface WohngeldRegeln {
   /** Prozent je Abzugsart (Steuer, KV/PV, RV). */
   readonly pauschalabzugProzent: Param<number>;
   readonly minijobGrenze: Param<number>;
+  /** Bis zu diesem Monatsbrutto fällt bei Ledigen meist keine Lohnsteuer an (Näherung). */
+  readonly lohnsteuerfreiBis: Param<number>;
   readonly freibetragAlleinerziehendJahr: Param<number>;
   readonly freibetragSchwerbehindertJahr: Param<number>;
 }
@@ -61,6 +63,12 @@ export interface GrundsicherungRegeln {
   readonly freibetragObergrenzeOhneKind: Param<number>;
   readonly freibetragObergrenzeMitKind: Param<number>;
   readonly versicherungspauschale: Param<number>;
+  /** Obergrenze des Übergangsbereichs (Midijob) für die Netto-Schätzung. */
+  readonly midijobGrenze: Param<number>;
+  /** Beitragsanteil Kranken-/Pflegeversicherung auf Renten in Prozent (Näherung). */
+  readonly renteKvPvProzent: Param<number>;
+  /** Vermögensfreibetrag (vereinfacht, je Person) – nur zur Anzeige. */
+
   readonly kindergeld: Param<number>;
   readonly regelaltersgrenze: Param<number>;
   /** Mehrbedarf Alleinerziehende in Prozent des Regelbedarfs. */

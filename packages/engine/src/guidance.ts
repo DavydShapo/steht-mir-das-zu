@@ -43,13 +43,22 @@ function unterlagen(id: BenefitId, a: Answers): Message[] {
   return liste.map(m);
 }
 
-export function antragshilfe(rs: RuleSet, a: Answers, gemeindeId: string | undefined, id: BenefitId): Antragshilfe {
+const LINK_ALTER = 'https://www.bmas.de/DE/Soziales/Sozialhilfe/Leistungen-der-Sozialhilfe/Grundsicherung-im-Alter-und-bei-Erwerbsminderung/grundsicherung-im-alter-und-bei-erwerbsminderung.html';
+
+export function antragshilfe(
+  rs: RuleSet,
+  a: Answers,
+  gemeindeId: string | undefined,
+  id: BenefitId,
+  variante?: 'grundsicherungsgeld' | 'alter',
+): Antragshilfe {
   const ort = ortsWerte(rs, gemeindeId);
   const lokal = id === 'wohngeld' ? ort.wohngeldAntrag?.wert : id === 'bildung_teilhabe' ? ort.butAntrag?.wert : undefined;
+  const alter = id === 'grundsicherung' && variante === 'alter';
   return {
     id,
-    wo: m(`antrag.${id}.wo` as MessageKey),
-    link: lokal ?? LINKS[id],
+    wo: m(alter ? 'antrag.grundsicherung.alter.wo' : (`antrag.${id}.wo` as MessageKey)),
+    link: lokal ?? (alter ? LINK_ALTER : LINKS[id]),
     linkOrtsgenau: lokal !== undefined,
     unterlagen: unterlagen(id, a),
     frist: m(id === 'bildung_teilhabe' ? 'frist.but' : 'frist.abAntragsmonat'),
@@ -57,8 +66,12 @@ export function antragshilfe(rs: RuleSet, a: Answers, gemeindeId: string | undef
 }
 
 /** Formloser Antrag – immer auf Deutsch, weil Behörden ihn auf Deutsch brauchen. */
-export function formloserAntrag(id: BenefitId): string {
-  return formatiere('de', { key: 'formlos.text', params: { leistung: id } });
+export function formloserAntrag(id: BenefitId, variante?: 'grundsicherungsgeld' | 'alter'): string {
+  const text = formatiere('de', { key: 'formlos.text', params: { leistung: id } });
+  if (id === 'grundsicherung' && variante === 'alter') {
+    return text.replaceAll(formatiere('de', { key: 'leistung.grundsicherung.name' }), formatiere('de', { key: 'leistung.grundsicherung.alter.name' }));
+  }
+  return text;
 }
 
 /** Für welche Leistungen lohnt sich ein Antrag? Alles außer „eher nicht“. */

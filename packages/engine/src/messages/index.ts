@@ -32,7 +32,7 @@ export function euroFormat(sprache: Sprache, betrag: number): string {
 }
 
 /**
- * Füllt Platzhalter: {name}, {name:euro}, {name:leistung} und
+ * Füllt Platzhalter: {name}, {name:euro}, {name:leistung}, {name:datum} (ISO-Datum) und
  * {name:spanne} (liest `nameMin`/`nameMax`; gleich → ein Betrag, sonst „X – Y“).
  */
 export function formatiere(sprache: Sprache, msg: Message): string {
@@ -47,6 +47,16 @@ export function formatiere(sprache: Sprache, msg: Message): string {
     if (wert === undefined) return ganz;
     if (art === 'euro' && typeof wert === 'number') return euroFormat(sprache, wert);
     if (art === 'leistung') return text(sprache, `leistung.${String(wert)}.name`);
+    if (art === 'datum' && typeof wert === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(wert)) {
+      const [j, m, t] = wert.split('-').map(Number);
+      return new Intl.DateTimeFormat(LOCALE[sprache], { dateStyle: 'long', timeZone: 'UTC' }).format(Date.UTC(j!, m! - 1, t!));
+    }
     return typeof wert === 'number' ? new Intl.NumberFormat(LOCALE[sprache]).format(wert) : wert;
   });
+}
+
+/** Schlüssel für Name und Kurztext einer Leistung (berücksichtigt die Variante „im Alter“). */
+export function leistungsTextKey(r: { readonly id: string; readonly variante?: string }, teil: 'name' | 'kurz'): MessageKey {
+  const key = r.variante === 'alter' ? `leistung.${r.id}.alter.${teil}` : `leistung.${r.id}.${teil}`;
+  return (istMessageKey(key) ? key : `leistung.${r.id}.${teil}`) as MessageKey;
 }

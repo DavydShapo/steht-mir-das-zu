@@ -9,7 +9,7 @@ export * from './types.ts';
 export { check, ermittleOrt, type CheckOptionen } from './check.ts';
 export { FRAGEN, BASISFRAGEN, vertiefungsfragen, type Frage, type Stufe } from './questions.ts';
 export { antragshilfe, formloserAntrag, lohntSichAntrag, type Antragshilfe } from './guidance.ts';
-export { formatiere, text, euroFormat, SPRACHEN, type Sprache, type MessageKey } from './messages/index.ts';
+export { formatiere, text, euroFormat, leistungsTextKey, SPRACHEN, type Sprache, type MessageKey } from './messages/index.ts';
 export { MATRIX, beziehung, GEGENSTUECK, type Beziehung, type Wechselwirkung, type Matrix } from './interactions.ts';
 export { ALLE_REGELWERKE, regelwerkFuer, gemeindenFuerPlz, ortById } from './rules/registry.ts';
 export { validateRuleSet, regelstand, type RuleSet, type OrtsEbene, type Param } from './rules/schema.ts';

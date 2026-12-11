@@ -48,6 +48,7 @@ function zuErgebnis(rs: RuleSet, t: Teilergebnis): BenefitResult {
     einschaetzung: t.einschaetzung,
     quellen,
     offeneFragen: [...new Set(t.offeneFragen)],
+    ...(t.variante ? { variante: t.variante } : {}),
   };
 }
 
@@ -68,7 +69,7 @@ export function check(antworten: Answers, stichtag: IsoDate, optionen: CheckOpti
   const wohngeld = pruefeWohngeld(rs, antworten, ort);
   const kiz = pruefeKinderzuschlag(rs, antworten);
   const gs = pruefeGrundsicherung(rs, antworten);
-  const z = { wohngeld, kinderzuschlag: kiz.teil, grundsicherung: gs.teil, kiz: kiz.rechnung, gs: gs.rechnung };
+  const z = { wohngeld, kinderzuschlag: kiz.teil, grundsicherung: gs.teil, kiz: kiz.rechnung, gs: gs.rechnung, gsAusschluss: gs.ausschluss };
   vorrangPruefung(rs, antworten, z);
   const but = pruefeBildungTeilhabe(rs, antworten, z);
 

@@ -70,7 +70,8 @@ export function wohngeldEinkommenPerson(rs: RuleSet, p: Adult): { jahr: number; 
     num(p.sonstiges) * 12;
 
   const sv = num(p.erwerbBrutto) > wg.minijobGrenze.wert;
-  const steuer = sv;
+  // Lohnsteuer fällt erst oberhalb des Grundfreibetrags an (Näherung Steuerklasse I).
+  const steuer = num(p.erwerbBrutto) > wg.lohnsteuerfreiBis.wert;
   const kv = sv || num(p.rente) > 0;
   const rv = num(p.erwerbBrutto) > 0;
   const abzugProzent = [steuer, kv, rv].filter(Boolean).length * wg.pauschalabzugProzent.wert;
@@ -128,6 +129,11 @@ export function pruefeWohngeld(rs: RuleSet, a: Answers, ort: LocationInfo): Teil
   const { jahr, freibetraege } = wohngeldJahreseinkommen(rs, a);
   t.quellen.push('wogg_16', 'estg_9a', 'wogg_21');
   if (freibetraege > 0) t.quellen.push('wogg_17');
+  if (a.erwachsene.some((e) => num(e.erwerbBrutto) > rs.wohngeld.minijobGrenze.wert && num(e.erwerbBrutto) <= rs.wohngeld.lohnsteuerfreiBis.wert)) {
+    t.annahmen.push({ key: 'annahme.keineLohnsteuer' });
+    t.quellen.push('estg_32a');
+  }
+  if (a.erwachsene.some((e) => num(e.rente) > 0)) t.annahmen.push({ key: 'annahme.grundrente' });
 
   const stufen = ort.mietstufe !== undefined ? [ort.mietstufe] : [1, 2, 3, 4, 5, 6, 7];
   if (ort.mietstufe === undefined) {

@@ -121,6 +121,8 @@ export interface BenefitResult {
   readonly quellen: readonly Source[];
   /** Vertiefungsfragen, die das Ergebnis genauer machen würden. */
   readonly offeneFragen: readonly QuestionId[];
+  /** Nur Grundsicherung: Grundsicherungsgeld (Jobcenter) oder Grundsicherung im Alter (Sozialamt). */
+  readonly variante?: 'grundsicherungsgeld' | 'alter';
 }
 
 export interface RuleSetInfo {

@@ -54,7 +54,7 @@ describe('Vorrangprüfung Wohngeld / Kinderzuschlag / Grundsicherung', () => {
     expect(ergebnis(a, 'grundsicherung').gruende.map((w) => w.key)).toContain('gs.lueckeOhneVorrang');
   });
 
-  it('Fall 3: auch mit Wohngeld + KiZ bleibt Lücke → Grundsicherung, kein Wohngeld/KiZ (§ 7 WoGG)', () => {
+  it('Fall 3: auch mit Wohngeld + KiZ bleibt deutliche Lücke → Grundsicherung, kein Wohngeld/KiZ', () => {
     const a = haushalt({ plz: '50667', erwachsene: [{ erwerbBrutto: 700, erwerbNetto: 700 }, {}], kinder: [{ alter: 2 }, { alter: 4 }, { alter: 7 }], kaltmiete: 1100, heizkosten: 150 });
     const s = status(a);
     expect(s.grundsicherung).toBe('moeglich');
@@ -78,9 +78,73 @@ describe('Vorrangprüfung Wohngeld / Kinderzuschlag / Grundsicherung', () => {
   });
 
   it('Rentnerin mit sehr kleiner Rente: Grundsicherung im Alter statt Wohngeld', () => {
-    const a = haushalt({ plz: '80331', erwachsene: [{ alter: 75, rente: 450 }], kaltmiete: 650, heizkosten: 90 });
+    const a = haushalt({ plz: '80331', erwachsene: [{ alter: 75, rente: 200 }], kaltmiete: 650, heizkosten: 90 });
     expect(status(a)).toMatchObject({ wohngeld: 'eher_nicht', grundsicherung: 'moeglich' });
-    expect(ergebnis(a, 'grundsicherung').quellen.map((q) => q.id)).toContain('sgb12_41');
+    const gs = ergebnis(a, 'grundsicherung');
+    expect(gs.quellen.map((q) => q.id)).toContain('sgb12_41');
+    expect(gs.variante).toBe('alter');
+  });
+
+  it('Rentnerin mit kleiner Rente, Wohngeld deckt fast alles: Wahl zwischen Wohngeld und Grundsicherung', () => {
+    const a = haushalt({ plz: '80331', erwachsene: [{ alter: 75, rente: 450 }], kaltmiete: 650, heizkosten: 90 });
+    expect(status(a)).toMatchObject({ wohngeld: 'moeglich', grundsicherung: 'moeglich' });
+    expect(ergebnis(a, 'wohngeld').wechselwirkungen.map((w) => w.key)).toContain('ww.wahlrechtWohngeld');
+  });
+
+  it('Geringverdiener: Lücke nur durch Freibeträge → Wohngeld bleibt möglich (Review-Befund 2)', () => {
+    const a = haushalt({ plz: '10115', erwachsene: [{ erwerbBrutto: 1400, erwerbNetto: 1120 }], kaltmiete: 450, heizkosten: 80 });
+    const wg = ergebnis(a, 'wohngeld');
+    expect(wg.status).toBe('moeglich');
+    expect(wg.betragMonat!.min).toBeGreaterThan(100);
+  });
+
+  it('Vermögen über Grenze: Grundsicherung aus, Wohngeld bleibt (eigene Vermögensgrenze, Review-Befund 1)', () => {
+    const a = haushalt({ plz: '44137', erwachsene: [{ alter: 70, rente: 700 }], kaltmiete: 450, heizkosten: 80, vermoegenHoch: 'ja' });
+    const s = status(a);
+    expect(s.grundsicherung).toBe('eher_nicht');
+    expect(s.wohngeld).toBe('moeglich');
+    expect(ergebnis(a, 'wohngeld').wechselwirkungen.map((w) => w.key)).toEqual(['ww.plausibilitaet']);
+  });
+
+  it('Studentin mit Kind: keine Grundsicherung (§ 7 Abs. 5 SGB II), Wohngeld bleibt (Review-Befund 4)', () => {
+    const a = haushalt({ plz: '10115', erwachsene: [{ alter: 24, ausbildung: 'studium', erwerbBrutto: 500 }], kinder: [{ alter: 2 }], kaltmiete: 550, heizkosten: 80 });
+    const s = status(a);
+    expect(s.grundsicherung).toBe('eher_nicht');
+    expect(s.wohngeld).toBe('moeglich');
+    expect(s.bildung_teilhabe).toBe('moeglich');
+  });
+
+  it('Student ohne Kind: weder Grundsicherung noch Wohngeld', () => {
+    const s = status(haushalt({ plz: '10115', erwachsene: [{ alter: 22, ausbildung: 'studium', erwerbBrutto: 500 }], kaltmiete: 450 }));
+    expect(s).toMatchObject({ grundsicherung: 'eher_nicht', wohngeld: 'eher_nicht' });
+  });
+
+  it('Eigentum: Lastenzuschuss nicht berechnet → KiZ/Grundsicherung nur als Einschätzung (Review-Befund 5)', () => {
+    const a = haushalt({ wohnform: 'eigentum', erwachsene: [{ erwerbBrutto: 2500, erwerbNetto: 1850 }, {}], kinder: [{ alter: 5 }, { alter: 9 }], kaltmiete: 900, heizkosten: 150 });
+    for (const id of ['kinderzuschlag', 'grundsicherung'] as const) {
+      const r = ergebnis(a, id);
+      expect(r.status).toBe('moeglich');
+      expect(r.einschaetzung).toBe(true);
+      expect(r.wechselwirkungen.map((w) => w.key)).toContain('ww.wohngeldUnklar');
+    }
+  });
+
+  it('Laufender Bezug, aber Einkommen reicht rechnerisch: Hinweis statt stillem „eher nicht“ (Review-Befund 11)', () => {
+    const r = ergebnis(haushalt({ erwachsene: [{ erwerbBrutto: 2600, erwerbNetto: 1900 }], kaltmiete: 450, heizkosten: 80, bezugGrundsicherung: 'ja' }), 'grundsicherung');
+    expect(r.status).toBe('moeglich');
+    expect(r.wechselwirkungen.map((w) => w.key)).toContain('ww.bezugTrotzDeckung');
+  });
+
+  it('Wohnform „Anders“ ohne Miete: KiZ wird gerechnet, nicht dauerhaft unklar (Review-Befund 10)', () => {
+    const r = ergebnis(haushalt({ wohnform: 'sonstiges', erwachsene: [{ erwerbBrutto: 1500, erwerbNetto: 1150 }], kinder: [{ alter: 4 }] }), 'kinderzuschlag');
+    expect(r.status).not.toBe('unklar');
+  });
+
+  it('Kind ab 25 zählt nicht zur Bedarfsgemeinschaft (Review-Befund 12)', () => {
+    const ohne = ergebnis(haushalt({ plz: '44137', erwachsene: [{ erwerbBrutto: 1700, erwerbNetto: 1250 }], kaltmiete: 500, heizkosten: 80 }), 'wohngeld');
+    const mit = ergebnis(haushalt({ plz: '44137', erwachsene: [{ erwerbBrutto: 1700, erwerbNetto: 1250 }], kinder: [{ alter: 26 }], kaltmiete: 500, heizkosten: 80 }), 'wohngeld');
+    expect(ohne.status).not.toBe('eher_nicht');
+    expect(mit.status).not.toBe('eher_nicht');
   });
 
   it('Gutverdiener: alles eher nicht', () => {

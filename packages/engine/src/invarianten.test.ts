@@ -79,6 +79,55 @@ describe('Invarianten für alle Haushalte', () => {
     );
   });
 
+  it('Verweis auf Grundsicherung nur, wenn Grundsicherung auch in Frage kommt', () => {
+    const verweise = ['ww.grundsicherungStattWohngeld', 'ww.kizReichtNicht', 'ww.wahlrecht', 'ww.wahlrechtWohngeld'];
+    fc.assert(
+      fc.property(haushalte, (a) => {
+        const res = check(a, STICHTAG).leistungen;
+        const gs = res.find((l) => l.id === 'grundsicherung')!;
+        for (const l of res) if (l.wechselwirkungen.some((w) => verweise.includes(w.key))) expect(aktiv(gs.status), l.id).toBe(true);
+      }),
+      RUNS,
+    );
+  });
+
+  it('„wahrscheinlich“ beruht nie auf einer ergebnisrelevanten Schätzung', () => {
+    const relevant = ['annahme.nettoGeschaetzt', 'annahme.kindergeldVolljaehrig', 'annahme.heizkostenGeschaetzt', 'annahme.volljaehrigSchule'];
+    fc.assert(
+      fc.property(haushalte, (a) => {
+        for (const l of check(a, STICHTAG).leistungen) {
+          // Wohngeld hängt nicht von Netto/Heizkosten ab; laufender Bezug ist eine Tatsache, keine Schätzung.
+          if (l.status !== 'wahrscheinlich' || l.id === 'wohngeld' || (l.id === 'grundsicherung' && a.bezugGrundsicherung === 'ja')) continue;
+          for (const an of l.annahmen) expect(relevant, `${l.id}: ${an.key}`).not.toContain(an.key);
+        }
+      }),
+      RUNS,
+    );
+  });
+
+  it('Stabilität: Ein echtes Netto innerhalb der geschätzten Spanne macht aus „eher nicht“ nie „wahrscheinlich“', () => {
+    fc.assert(
+      fc.property(haushalte, fc.double({ min: 0, max: 1, noNaN: true }), (a, f) => {
+        const ohneNetto = { ...a, erwachsene: a.erwachsene.map(({ erwerbNetto: _n, ...rest }) => rest) };
+        const vorher = check(ohneNetto, STICHTAG).leistungen;
+        const mitNetto = {
+          ...ohneNetto,
+          erwachsene: ohneNetto.erwachsene.map((e) => {
+            const b = e.erwerbBrutto ?? 0;
+            if (b <= 603) return e;
+            const [lo, hi] = b <= 2000 ? [0.8, 0.95] : [0.65, 0.85];
+            return { ...e, erwerbNetto: b * (lo + (hi - lo) * f) };
+          }),
+        };
+        const nachher = check(mitNetto, STICHTAG).leistungen;
+        vorher.forEach((v, i) => {
+          if (v.status === 'eher_nicht') expect(nachher[i]!.status, v.id).not.toBe('wahrscheinlich');
+        });
+      }),
+      RUNS,
+    );
+  });
+
   it('Leistungen für Kinder nur mit Kindern', () => {
     fc.assert(
       fc.property(haushalte, (a) => {

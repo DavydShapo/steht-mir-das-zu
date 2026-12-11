@@ -38,13 +38,25 @@ describe('Bedarf und Einkommen', () => {
     expect(r.bedarf).toBe(2 * 506 + 357 + 471 + 800);
     expect(r.einkommen).toEqual({ min: 2 * 259, max: 2 * 259 });
   });
-  it('Rente: 30 € Versicherungspauschale', () => {
+  it('Rente: 12 % Kranken-/Pflegeversicherung und 30 € Versicherungspauschale', () => {
     const r = berechneGrundsicherung(regeln2026, haushalt({ erwachsene: [{ alter: 70, rente: 800 }], kaltmiete: 400, heizkosten: 80 }));
-    expect(r.einkommen).toEqual({ min: 770, max: 770 });
+    expect(r.einkommen.min).toBeCloseTo(800 * 0.88 - 30, 6);
     expect(r.variante).toBe('alter');
   });
   it('Variante nach Alter', () => {
     expect(variante(regeln2026, haushalt({ erwachsene: [{ alter: 66 }] }))).toBe('grundsicherungsgeld');
     expect(variante(regeln2026, haushalt({ erwachsene: [{ alter: 67 }] }))).toBe('alter');
+  });
+});
+
+describe('Kindeseinkommen', () => {
+  it('Unterhalt über dem Kindesbedarf zählt nicht bei den Eltern (nur Kindergeld)', () => {
+    const r = berechneGrundsicherung(regeln2026, haushalt({ erwachsene: [{}], kinder: [{ alter: 3, unterhalt: 2000 }], kaltmiete: 600, heizkosten: 0 }));
+    // Kindesbedarf: 357 + 300 (halbe Miete) = 657 → zählt 657 + Kindergeld 259
+    expect(r.einkommen.min).toBeCloseTo(657 + 259, 6);
+  });
+  it('Kinder ab 25 sind nicht in der Bedarfsgemeinschaft, tragen aber ihren Mietanteil', () => {
+    const r = berechneGrundsicherung(regeln2026, haushalt({ erwachsene: [{}], kinder: [{ alter: 26 }], kaltmiete: 600, heizkosten: 0 }));
+    expect(r.bedarf).toBe(563 + 300);
   });
 });
